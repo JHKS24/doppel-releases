@@ -83,11 +83,12 @@ function render() {
   $('filter').innerHTML = [T('전체', 'All'), T('안정만', 'Stable only')].map((t, i) => `<button class="${i === only ? 'on' : ''}" data-i="${i}">${t}</button>`).join('');
   if (!rels) return;
   const list = rels.filter(r => !r.draft && (!only || !r.prerelease)).sort(cmp);
+  const first = rels.filter(r => !r.draft).sort(cmp).pop();
   $('list').innerHTML = list.length ? list.map(r => {
     const v = r.tag_name.replace(/^v/, '');
     const files = r.assets.filter(a => /\.(dmg|apk)$/.test(a.name)).map(a => `<a href="${esc(a.browser_download_url)}">${a.name.endsWith('.dmg') ? 'Mac' : 'Android'} (${(a.size / 1048576).toFixed(0)} MB)</a>`).join('');
     return `<section class="rel" id="v${esc(v)}"><div class="rh"><h2>Doppel ${esc(v)}</h2><span class="tag ${r.prerelease ? 'pre' : ''}">${r.prerelease ? T('최신', 'Latest') : T('안정', 'Stable')}</span><span class="date">${new Date(r.published_at).toLocaleDateString(en ? 'en-US' : 'ko-KR')}</span></div>`
-      + `<div class="body">${r.body && r.body.trim() ? md(r.body) : `<p class="none">${T('적어 둔 변경점이 없어요.', 'No notes for this version.')}</p>`}</div>`
+      + `<div class="body">${r.body && r.body.trim() ? md(r.body) : `<p class="none">${r === first ? T('첫 공개 판이에요.', 'The first public release.') : T('적어 둔 변경점이 없어요.', 'No notes for this version.')}</p>`}</div>`
       + (files ? `<div class="files">${files}</div>` : '') + '</section>';
   }).join('') : `<p class="empty">${T('아직 올라온 판이 없어요.', 'No release yet.')}</p>`;
   if (location.hash && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
