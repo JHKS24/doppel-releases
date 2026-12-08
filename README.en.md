@@ -101,17 +101,7 @@ The phone screen, screen hiding and automatic detection of copying on the phone.
 No. Contacts are only used to show names in notifications and messages.
 
 **Verification codes show up hidden on the Mac**
-From Android 15, the phone passes notifications with a verification code only to apps you allow. Allow Doppel once.
-
-1. In the Doppel app on the phone, go to **Features** > **Notifications** > **Notification content**.
-2. Tap **Allow sensitive notifications in Android** and allow it in the window that opens. Leave **Hide sensitive notification content** on the same screen off.
-3. If only the Mac hides it, turn off **Hide Sensitive Notification Content** in Doppel **Settings** > **Notifications** on the Mac.
-
-If it is still hidden, keep the phone connected and run this once in Terminal on the Mac.
-
-```bash
-/Applications/Doppel.app/Contents/Resources/PlatformTools/adb shell cmd appops set --user 0 local.androidrelay.companion.clone RECEIVE_SENSITIVE_NOTIFICATIONS allow
-```
+From Android 15, the phone passes notifications with a verification code only to apps you allow. With the phone connected by USB or on the same Wi-Fi, open Doppel Settings > Notifications on the Mac and click **Allow** next to **Receive Verification Codes** once. If only the Mac hides it, turn off **Hide Sensitive Notification Content** on the same screen.
 
 **Something went wrong?**
 The [bug report form on the website](https://jhks24.github.io/doppel-releases/#bug) puts the details together for you to copy.

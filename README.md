@@ -101,17 +101,7 @@ Mac 앱은 새 판이 나오면 업데이트할지 먼저 물어요. 메뉴 막�
 아니요. 알림과 문자에 이름을 보여 줄 때만 써요.
 
 **인증번호 알림이 Mac에서 가려져 보여요**
-Android 15부터 폰은 인증번호가 든 알림을 허락한 앱에만 그대로 넘겨요. Doppel을 한 번 허락해 두면 돼요.
-
-1. 폰의 Doppel 앱에서 **기능** > **알림** > **알림 내용**으로 가요.
-2. **Android에서 민감한 알림 허용**을 누르고, 뜨는 창에서 허용해요. 같은 화면의 **민감한 알림 내용 숨기기**는 꺼 둬요.
-3. Mac에서만 가려지면 Mac의 Doppel 설정 > **알림**에서 **민감한 알림 내용 숨기기**를 꺼요.
-
-그래도 가려지면 폰을 연결한 채 Mac 터미널에서 아래 명령을 한 번 실행해요.
-
-```bash
-/Applications/Doppel.app/Contents/Resources/PlatformTools/adb shell cmd appops set --user 0 local.androidrelay.companion.clone RECEIVE_SENSITIVE_NOTIFICATIONS allow
-```
+Android 15부터 폰은 인증번호가 든 알림을 허락한 앱에만 그대로 넘겨요. 폰을 USB나 같은 Wi-Fi로 연결한 채 Mac의 Doppel 설정 > 알림에서 **인증번호 알림 받기** 옆의 **허용**을 한 번 누르면 돼요. Mac에서만 가려지면 같은 화면의 **민감한 알림 내용 숨기기**를 꺼요.
 
 **문제가 생기면요?**
 [사이트의 버그 제보 칸](https://jhks24.github.io/doppel-releases/#bug)에서 내용을 정리해 복사할 수 있어요.
