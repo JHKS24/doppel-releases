@@ -370,6 +370,7 @@ nav.solid{background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(2
 .fq.open .a{grid-template-rows:1fr}
 .fq .a>div{overflow:hidden;font-size:16px;color:var(--ink2)}
 .fq.open .a>div{padding-bottom:24px}
+.fq .a code{display:block;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--bg2);color:var(--ink);font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;user-select:all}
 .bug{border-radius:24px;background:var(--card);padding:24px;display:grid;gap:16px}
 .bug h3{font-size:22px;letter-spacing:-.02em}
 .bug .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -864,7 +865,8 @@ fetch('https://api.github.com/repos/JHKS24/doppel-releases/releases?per_page=30'
 function renderFaq() {
   const Q = [
     ['디버깅을 끄면 무엇이 멈추나요?', 'Which features stop working while debugging is off?', '폰 화면과 화면 가리기, 폰에서 복사한 내용의 자동 감지가 멈춰요. 알림, 문자, 파일, 클립보드 보내기는 계속 쓸 수 있어요.', 'The phone screen, screen hiding and automatic detection of copying on the phone stop working. Notifications, messages, files and clipboard sending keep working.'],
-    ['폰 화면 가리기는 어떻게 풀어요?', 'How do I stop hiding the phone screen?', '화면의 원을 오른쪽 끝으로 밀거나 전원 버튼을 누르면 풀려요. 전화가 오거나 연결이 끊겨도 풀려요.', 'Drag the circle all the way right or press the power button. The screen also returns when a call comes in or the connection drops.']
+    ['폰 화면 가리기는 어떻게 풀어요?', 'How do I stop hiding the phone screen?', '화면의 원을 오른쪽 끝으로 밀거나 전원 버튼을 누르면 풀려요. 전화가 오거나 연결이 끊겨도 풀려요.', 'Drag the circle all the way right or press the power button. The screen also returns when a call comes in or the connection drops.'],
+    ['인증번호 알림이 Mac에서 가려져 보여요', 'Verification codes show up hidden on the Mac', 'Android 15부터 폰은 인증번호가 든 알림을 허락한 앱에만 그대로 넘겨요. 폰의 Doppel 앱에서 기능 &gt; 알림 &gt; 알림 내용으로 가서 <b>Android에서 민감한 알림 허용</b>을 누르고, 뜨는 창에서 허용해요. 같은 화면의 <b>민감한 알림 내용 숨기기</b>는 꺼 둬요. Mac에서만 가려지면 Mac의 Doppel 설정 &gt; 알림에서 같은 이름의 스위치를 꺼요. 그래도 가려지면 폰을 연결한 채 Mac 터미널에서 아래 명령을 한 번 실행해요.<code>/Applications/Doppel.app/Contents/Resources/PlatformTools/adb shell cmd appops set --user 0 local.androidrelay.companion.clone RECEIVE_SENSITIVE_NOTIFICATIONS allow</code>', 'From Android 15, the phone passes notifications with a verification code only to apps you allow. In the Doppel app on the phone, go to Features &gt; Notifications &gt; Notification content, tap <b>Allow sensitive notifications in Android</b> and allow it in the window that opens. Leave <b>Hide sensitive notification content</b> on the same screen off. If only the Mac hides it, turn off <b>Hide Sensitive Notification Content</b> in Doppel Settings &gt; Notifications on the Mac. If it is still hidden, keep the phone connected and run this once in Terminal on the Mac.<code>/Applications/Doppel.app/Contents/Resources/PlatformTools/adb shell cmd appops set --user 0 local.androidrelay.companion.clone RECEIVE_SENSITIVE_NOTIFICATIONS allow</code>']
   ];
   $('faqList').innerHTML = Q.map(([a, b, c, d], i) => `<div class="fq ${i ? '' : 'open'}"><button type="button"><span>${T(a, b)}</span><span class="px">+</span></button><div class="a"><div>${T(c, d)}</div></div></div>`).join('');
   document.querySelectorAll('.fq button').forEach(b => b.onclick = () => b.parentElement.classList.toggle('open'));
