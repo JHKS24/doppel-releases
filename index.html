@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Doppel: Mac에서 쓰는 내 갤럭시</title>
+<meta name="description" content="폰 화면, 알림, 클립보드, 사진과 파일을 Mac에서 써요. USB나 같은 Wi-Fi로 서버 없이 이어져요.">
+<meta property="og:title" content="Doppel: 맥에서 바로 쓰는 내 갤럭시">
+<meta property="og:image" content="assets/poster.jpg">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="assets/icon-256.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#ffffff;--bg1:#f5f6f8;--bg2:#eef0f4;--card:#f5f6f8;--ink:#14161a;--ink2:#5b616b;--ink3:#8a909a;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);--ac:#2160E3;--btn:#2160E3;--ok:#1f9d55;--ease:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg,video{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:24px;font-weight:700;font-size:16px;white-space:nowrap;transition:transform .25s var(--ease),background .2s,box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--btn);color:#fff}
+.btn.pri:hover{background:#1b55cc}
+.btn.ghost{background:#fff;border:1px solid var(--line2)}
+.btn.ghost:hover{background:var(--bg1)}
+.btn.sm{height:32px;padding:0 16px;font-size:13px;border-radius:16px}
+.btn svg{width:18px;height:18px;flex:none}
+.h2{font-size:clamp(28px,3.6vw,44px);line-height:1.25;letter-spacing:-.02em;font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--ink2);letter-spacing:-.01em;max-width:640px}
+
+/* nav */
+nav{position:fixed;left:0;right:0;top:0;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--ink2)}
+.links a{transition:color .2s}.links a:hover{color:var(--ink)}
+.nr{display:flex;gap:8px;align-items:center}
+.lang{height:32px;padding:0 12px;border-radius:16px;font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line)}
+
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 24px 0;overflow:hidden}
+.aur{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 0%,rgba(33,96,227,.06),transparent 70%)}
+.logo{position:relative;width:clamp(80px,8vw,104px);aspect-ratio:1}
+.final .logo{width:clamp(150px,18vw,200px)}
+.logo svg{width:100%;height:100%;overflow:visible}
+.hero .badge{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;font-size:12px;font-weight:700;background:rgba(255,255,255,.7);border:1px solid var(--line);color:var(--ink2)}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero h1{margin-top:16px;font-size:clamp(40px,5.6vw,72px);line-height:1.12;letter-spacing:-.03em;font-weight:700}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hero.go h1 span{opacity:1;transform:none}
+.hero .sub{margin:24px auto 0;max-width:640px;font-size:clamp(17px,1.8vw,21px);color:var(--ink2)}
+.hero .cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .req{margin-top:16px;font-size:13px;color:var(--ink3)}
+.fade{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease) .6s,transform 1s var(--ease) .6s}
+.hero.go .fade{opacity:1;transform:none}
+
+.mp,.ph{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif}
+.beta{display:inline-flex;align-items:center;height:24px;margin-left:8px;padding:0 8px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);font-size:13px;font-weight:600;color:var(--ink2);vertical-align:middle;letter-spacing:0}
+/* hero device */
+.dev{position:relative;width:min(1040px,92vw);margin:48px auto 0;padding-bottom:40px}
+.mbk{position:relative;margin:0 6%;padding:1.6% 1.6% 2.4%;border-radius:20px 20px 0 0;background:#1d1d1f;box-shadow:0 0 0 1px #3a3a3e inset}
+.scrn{position:relative;border-radius:6px;overflow:hidden}
+.deck{position:relative;height:16px;margin:0 0;border-radius:0 0 16px 16px;background:#d6d8dd;box-shadow:inset 0 2px 0 #eceef1,0 16px 32px rgba(20,30,60,.12)}
+.deck:after{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;margin-left:-8%;border-radius:0 0 8px 8px;background:#bfc2c8}
+.phw{position:absolute;right:-1%;bottom:0;width:262px;height:560px;transform-origin:100% 100%}
+.phw .ph{position:absolute;inset:0;right:auto;top:auto;left:0;bottom:0}
+/* sub nav */
+.subnav{position:sticky;top:60px;z-index:50;margin-top:64px;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:4px;justify-content:center;height:52px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;height:32px;padding:0 16px;border-radius:16px;font-size:14px;color:var(--ink2);display:flex;align-items:center;transition:background .2s,color .2s}
+.subnav a:hover{color:var(--ink)}
+.subnav a.on{background:var(--ink);color:#fff}
+/* features (Samsung Flow and CleanShot) */
+.feat{padding:120px 0;scroll-margin-top:112px}
+.feat.alt{background:var(--bg1)}
+.fh{text-align:center;max-width:760px;margin:0 auto}
+.fh .no{font-size:14px;font-weight:700;color:var(--ac)}
+.fh .h2{margin-top:12px}
+.fh p{margin-top:16px;font-size:clamp(16px,1.5vw,19px);color:var(--ink2)}
+.feat .vis2{margin-top:48px;min-height:520px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.feat.alt .vis2{background:var(--bg)}
+.zin{display:flex;align-items:center;justify-content:center;gap:16px}
+.minis{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.mini{border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:20px 24px;display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.feat:not(.alt) .mini{background:var(--bg1);box-shadow:none}
+.mini svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--ac);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mw2{position:relative;flex:none;width:300px;border-radius:12px;background:#1b1e25;padding:28px 8px 8px;box-shadow:0 12px 32px rgba(20,30,60,.18)}
+.mw2 .t{position:absolute;left:12px;top:8px;display:flex;gap:6px;align-items:center;font-size:12px;color:#a3acba}
+.mw2 .t i{width:9px;height:9px;border-radius:5px;background:#ff5f57}
+.mw2 .s2{position:relative;height:380px;border-radius:8px;overflow:hidden}
+.mp .cv{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#6b7482;font-size:12px;text-align:center;padding:0 12px}
+.mp .cv i{display:block;width:80%;max-width:120px;height:32px;border-radius:16px;background:#121419;position:relative}
+.mp .cv i:after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:12px;background:#2a2e38}
+/* tabs (Samsung Flow) */
+.ch2{text-align:center}
+.tabs{margin-top:32px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tabs button{height:40px;padding:0 20px;border-radius:20px;font-size:15px;font-weight:600;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line2);transition:background .2s,color .2s}
+.tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
+/* showcase */
+.show{position:relative}
+.vis2{position:relative;border-radius:24px;background:var(--bg1);padding:40px 32px;min-height:440px;display:flex;align-items:center;justify-content:center;gap:16px;overflow:hidden;color:#14161a;text-align:left}
+.vis2 .ar{flex:none;width:20px;height:20px;stroke:var(--ink3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mp{flex:none;width:156px;height:320px;border-radius:32px;background:#2a2c31;padding:6px}
+.mp .s{position:relative;height:100%;border-radius:26px;background:#1e2534;color:#fff;overflow:hidden}
+.mp .s.lt{background:#f4f5f8;color:#14161a}
+.mp .tm{position:absolute;left:16px;top:104px;font-size:44px;font-weight:300;letter-spacing:-.03em}
+.mp .nb{position:absolute;left:6px;right:6px;top:8px;border-radius:16px;background:#fff;color:#14161a;padding:8px 12px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.2);transform:translateY(-140%);transition:transform .5s var(--ease)}
+.mp .nb.in{transform:none}
+.mp .nb small{display:block;font-size:12px;color:#68686d}
+.mc2{flex:none;width:320px;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgba(20,30,60,.12),0 0 0 .5px rgba(0,0,0,.12);overflow:hidden;font-size:13px}
+.mc2.w{width:340px}
+.mc2 .h{height:40px;padding:0 16px;display:flex;align-items:center;gap:8px;font-weight:700;border-bottom:1px solid rgba(0,0,0,.06)}
+.mc2 .h i{width:10px;height:10px;border-radius:5px;background:#d9dbe0}
+.mc2 .h b{margin-left:8px}
+.mc2 .bd{padding:16px;display:grid;gap:12px}
+.mc2 .otp{margin-top:0}
+.mc2 .otp span{height:40px;font-size:18px}
+.mp .q{position:absolute;left:12px;right:12px;top:40px;height:36px;border-radius:18px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;padding:0 12px;font-size:12px;color:#68686d}
+.mp .q.f{color:#14161a;font-weight:600}
+.mp .pst{position:absolute;left:20px;top:84px;height:28px;padding:0 12px;border-radius:8px;background:#2a2f39;color:#fff;font-size:12px;display:flex;align-items:center;opacity:0;transition:opacity .2s}
+.mp .sh{position:absolute;left:50%;bottom:28px;width:56px;height:56px;margin-left:-28px;border-radius:28px;border:4px solid #fff}
+.mp .fl{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .15s}
+.mp .view{position:absolute;inset:0;background:#4d5d78}
+.keyc{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.keyc span{min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .5px rgba(0,0,0,.15);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sendp{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;background:rgba(33,96,227,.1);color:#2160E3;font-weight:700;font-size:12px;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s var(--ease)}
+.sendp.in{opacity:1;transform:none}
+.pg2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pg2 i{aspect-ratio:1;border-radius:8px;position:relative;overflow:hidden}
+.pg2 em{position:absolute;left:2px;top:2px;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#2160E3;border-radius:6px;padding:0 6px}
+.fit{position:relative;width:100%}
+
+/* stage (fixed 1000x640, scaled) */
+.stage{position:absolute;left:0;top:0;width:1000px;height:640px;transform-origin:0 0;overflow:hidden;font-size:13px;color:#14161a;text-align:left;
+  background:#e4e9f2}
+.mb{position:absolute;left:0;right:0;top:0;height:26px;padding:0 14px;display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.5);backdrop-filter:blur(20px);font-size:12px;color:#14161a}
+.mb b{font-weight:700}
+.mb .r{margin-left:auto;display:flex;gap:14px;align-items:center}
+.mbi{width:24px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.mbi.on{background:rgba(0,0,0,.1)}
+.mbi img{width:16px;height:16px}
+.win{position:absolute;left:22px;top:46px;width:640px;height:560px;border-radius:12px;background:#fff;box-shadow:0 30px 80px rgba(30,50,100,.28),0 0 0 .5px rgba(0,0,0,.2);overflow:hidden;display:flex}
+.side{width:156px;flex:none;background:#eceef2;border-right:1px solid rgba(0,0,0,.06);padding:44px 8px 8px;display:flex;flex-direction:column;gap:2px}
+.tl{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.tl i{width:12px;height:12px;border-radius:6px;background:#ff5f57}
+.tl i:nth-child(2){background:#febc2e}.tl i:nth-child(3){background:#28c840}
+.si{height:30px;padding:0 10px;border-radius:7px;display:flex;align-items:center;gap:8px;font-size:13px;color:#3a3f48;transition:background .25s,color .25s}
+.si svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.si.on{background:rgba(33,96,227,.13);color:#2160E3;font-weight:700}
+.si .n{margin-left:auto;font-size:12px;font-weight:800;color:#fff;background:#2160E3;border-radius:8px;padding:0 6px;line-height:16px}
+.side .sp{flex:1}
+.main{flex:1;position:relative;overflow:hidden}
+.mh{height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:1px solid rgba(0,0,0,.06);font-size:17px;font-weight:800;letter-spacing:-.02em}
+.mh small{margin-left:8px;font-size:12px;font-weight:500;color:#8e95a1}
+.mc{position:absolute;left:0;right:0;top:52px;bottom:0;padding:16px 20px}
+.mc.np{padding:0}
+.ph{position:absolute;right:34px;top:40px;width:262px;height:560px;border-radius:46px;padding:9px;background:#2a2c31;box-shadow:0 24px 56px rgba(20,30,60,.22),inset 0 0 0 1px rgba(255,255,255,.15)}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#1e2534;color:#fff}
+.sb{position:absolute;z-index:6;left:24px;right:24px;top:12px;display:flex;justify-content:space-between;font-size:12px;font-weight:600;transition:color .3s}
+.scr.lt .sb{color:#14161a}
+.pun{position:absolute;z-index:7;left:50%;top:12px;width:12px;height:12px;margin-left:-6px;border-radius:6px;background:#000}
+.pv{position:absolute;inset:0}
+.home .clock{position:absolute;left:24px;top:60px;font-size:58px;font-weight:300;letter-spacing:-.03em}
+.home .date{position:absolute;left:28px;top:134px;font-size:12px;opacity:.8}
+.apps{position:absolute;left:18px;right:18px;bottom:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0;justify-items:center}
+.app{width:50px;text-align:center;font-size:12px;opacity:.95}
+.app i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 auto 4px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.app svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.banner{position:absolute;z-index:8;left:8px;right:8px;top:8px;border-radius:22px;background:rgba(36,40,50,.92);backdrop-filter:blur(14px);padding:12px 14px;font-size:12px;transform:translateY(-130%);transition:transform .55s var(--ease)}
+.banner.in{transform:none}
+.banner .h{display:flex;gap:6px;align-items:center;font-size:12px;opacity:.75}
+.banner .h i{width:14px;height:14px;border-radius:4px}
+.banner b{display:block;margin-top:4px}
+.cover{position:absolute;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#6b7482;font-size:12px;opacity:0;transition:opacity .5s;pointer-events:none}
+.cover.in{opacity:1}
+.cover .rail{width:180px;height:44px;border-radius:22px;background:#121419;position:relative}
+.cover .rail i{position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:18px;background:#2a2e38}
+.pop{position:absolute;z-index:20;right:290px;top:30px;width:290px;border-radius:14px;background:rgba(246,247,250,.96);backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 .5px rgba(0,0,0,.2);padding:12px;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:80% 0;transition:opacity .2s,transform .35s var(--ease);pointer-events:none}
+.pop.in{opacity:1;transform:none}
+.dc{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,.06)}
+.dc b{font-size:13px}.dc .st{font-size:12px;color:#1f9d55;font-weight:600}.dc .bt{font-size:12px;color:#8e95a1}
+.pl{display:flex;gap:6px;margin:10px 0 4px}
+.pill{height:24px;padding:0 10px;border-radius:12px;display:flex;align-items:center;font-size:12px;font-weight:700;background:#2160E3;color:#fff;transition:background .25s,color .25s}
+.pill.off{background:#fff;color:#5d6470;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.pt{font-size:12px;color:#8e95a1;margin:8px 0 6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{height:46px;border-radius:9px;background:#fff;border:1px solid rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;transition:background .15s}
+.tile.hit{background:rgba(33,96,227,.14)}
+.tile svg{width:15px;height:15px;stroke:#3a3f48;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nw{display:flex;gap:6px}
+.nw span{flex:1;height:28px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;font-size:12px}
+.pf{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid rgba(0,0,0,.06);font-size:12px;color:#5d6470}
+.cur{position:absolute;z-index:40;left:0;top:0;width:20px;height:28px;pointer-events:none;transition:transform .7s var(--ease);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.cur.click{animation:clk .25s}
+@keyframes clk{50%{scale:.85}}
+.keys{position:absolute;z-index:41;left:340px;bottom:24px;display:flex;gap:8px;transform:translateX(-50%) translateY(12px);opacity:0;transition:opacity .2s,transform .3s var(--ease)}
+.keys.in{opacity:1;transform:translateX(-50%)}
+.keys span{min-width:46px;height:46px;padding:0 12px;border-radius:11px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.fly{position:absolute;z-index:39;left:0;top:0;height:32px;padding:0 14px;border-radius:16px;background:#2160E3;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;box-shadow:0 10px 26px rgba(33,96,227,.5);opacity:0;transition:transform .75s var(--ease),opacity .2s;white-space:nowrap}
+.tap{position:absolute;z-index:42;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:19px;background:rgba(255,255,255,.5);box-shadow:0 0 0 2px rgba(255,255,255,.7);opacity:0;transition:opacity .2s,transform .5s var(--ease);pointer-events:none}
+/* page bits inside the Mac window */
+.list{position:absolute;left:0;top:0;bottom:0;width:196px;border-right:1px solid rgba(0,0,0,.06);padding:8px}
+.li{padding:8px 10px;border-radius:8px;display:flex;flex-direction:column;gap:2px;font-size:12px;transition:background .3s}
+.li b{font-size:13px}.li span{color:#8e95a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li.on{background:rgba(33,96,227,.1)}
+.new{animation:nw .5s var(--ease)}
+@keyframes nw{from{opacity:0;transform:translateY(-8px)}}
+.th{position:absolute;left:196px;right:0;top:0;bottom:0;padding:16px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:84%;padding:10px 14px;border-radius:16px;background:#f1f2f5;font-size:13px;align-self:flex-start}
+.vc{margin-top:8px;height:28px;padding:0 12px;border-radius:8px;background:rgba(33,96,227,.12);color:#2160E3;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
+.vc.done{background:rgba(31,157,85,.14);color:#1f9d55}
+.login{position:absolute;z-index:15;left:250px;top:280px;width:380px;border-radius:14px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.4),0 0 0 .5px rgba(0,0,0,.2);padding:20px;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .45s var(--ease)}
+.login.in{opacity:1;transform:none}
+.login b{font-size:15px}
+.otp{display:flex;gap:8px;margin-top:12px}
+.otp span{flex:1;height:44px;border-radius:10px;border:1.5px solid rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;transition:border-color .2s}
+.otp.f span{border-color:#2160E3}
+.okm{margin-top:12px;font-size:12px;font-weight:700;color:#1f9d55;opacity:0;transition:opacity .3s}
+.nl{display:grid;gap:8px}
+.nr2{border-radius:12px;border:1px solid rgba(0,0,0,.07);padding:12px;display:flex;gap:10px;align-items:flex-start;background:#fff}
+.nr2 .ai{width:30px;height:30px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center}
+.nr2 .ai svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nr2 .tx{flex:1;min-width:0}
+.nr2 .tx b{font-size:13px}.nr2 .tx small{margin-left:6px;color:#8e95a1;font-size:12px}
+.nr2 .tx div{color:#5d6470;font-size:12px}
+.nr2 .rb{height:26px;padding:0 10px;border-radius:7px;border:1px solid rgba(0,0,0,.14);font-size:12px;font-weight:700;display:flex;align-items:center;flex:none}
+.rf{margin-top:8px;height:32px;border-radius:8px;border:1.5px solid #2160E3;display:flex;align-items:center;padding:0 10px;font-size:12px;gap:6px}
+.rf .s{margin-left:auto;height:22px;padding:0 10px;border-radius:6px;background:#2160E3;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center}
+.note{border-radius:12px;background:#fffbe8;border:1px solid #f0e6b8;padding:16px;font-size:14px;line-height:1.8}
+.sel{background:rgba(33,96,227,.22);border-radius:3px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pgrid div{aspect-ratio:1;border-radius:10px;background:#eceef2;position:relative;overflow:hidden}
+.pgrid .ld{animation:sk 1.2s infinite}
+@keyframes sk{50%{opacity:.55}}
+.pgrid em{position:absolute;left:6px;top:6px;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#2160E3;border-radius:6px;padding:1px 6px}
+.fr{margin-top:14px;border-radius:12px;border:1px solid rgba(0,0,0,.07);padding:12px;display:flex;gap:10px;align-items:center}
+.fr .fi{width:34px;height:34px;border-radius:8px;background:#58606d;display:flex;align-items:center;justify-content:center;flex:none}
+.fr .fi svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.8}
+.fr .tx{flex:1;min-width:0}.fr b{font-size:13px}.fr small{display:block;font-size:12px;color:#8e95a1}
+.bar{height:5px;border-radius:3px;background:#eceef2;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#2160E3;transition:width 1.6s var(--ease)}
+.mw{position:absolute;z-index:16;left:380px;top:58px;width:236px;height:500px;border-radius:12px;background:#1b1e25;box-shadow:0 30px 70px rgba(0,0,0,.5);padding:28px 8px 8px;opacity:0;transform:scale(.92);transition:opacity .3s,transform .5s var(--ease)}
+.mw.in{opacity:1;transform:none}
+.mw .t{position:absolute;left:12px;top:8px;right:12px;display:flex;gap:6px;align-items:center;font-size:12px;color:#a3acba}
+.mw .t i{width:9px;height:9px;border-radius:5px;background:#ff5f57}
+.mw .s{width:100%;height:100%;border-radius:8px;overflow:hidden;position:relative}
+.chat{position:absolute;inset:0;background:#f4f5f8;color:#14161a;padding:76px 10px 10px;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.mw .chat{padding-top:44px}
+.chat .hd{position:absolute;left:0;right:0;top:32px;height:36px;padding:0 12px;display:flex;align-items:center;font-weight:800;background:#fff;border-bottom:1px solid rgba(0,0,0,.06)}
+.mw .chat .hd{top:0}
+.chat .b{max-width:78%;padding:7px 10px;border-radius:12px;background:#fff;align-self:flex-start}
+.chat .b.me{align-self:flex-end;background:#2160E3;color:#fff}
+.chat .in{position:absolute;left:8px;right:8px;bottom:8px;height:32px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.1);padding:0 12px;display:flex;align-items:center}
+.phd{color:#8e95a1}
+.caret{display:inline-block;width:1px;height:14px;background:#2160E3;margin-left:1px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.map{position:absolute;inset:0;background:#e8eee4;color:#14161a;overflow:hidden}
+.map:before{content:"";position:absolute;inset:-40px;background:linear-gradient(90deg,transparent 46%,#fff 46% 54%,transparent 54%) 0 0/120px 120px,linear-gradient(transparent 46%,#fff 46% 54%,transparent 54%) 0 0/120px 120px;transform:rotate(-18deg)}
+.map .q{position:absolute;left:12px;right:12px;top:44px;height:40px;border-radius:20px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;align-items:center;padding:0 14px;font-size:12px;color:#8e95a1}
+.map .q.f{color:#14161a;font-weight:600}
+.paste{position:absolute;left:24px;top:92px;height:30px;padding:0 12px;border-radius:8px;background:#2a2f39;color:#fff;font-size:12px;display:flex;align-items:center;opacity:0;transition:opacity .2s}
+.cam{position:absolute;inset:0;background:#4d5d78}
+.cam .sh{position:absolute;left:50%;bottom:36px;width:62px;height:62px;margin-left:-31px;border-radius:31px;border:4px solid #fff}
+.cam .fl{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .15s}
+
+/* bento */
+.sec{padding:160px 0}
+.bento{margin-top:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.bx{position:relative;border-radius:24px;background:var(--bg1);padding:32px;overflow:hidden;min-height:400px;display:flex;flex-direction:column}
+.bx.w4{grid-column:span 4}.bx.w2{grid-column:span 2}.bx.w3{grid-column:span 3}
+.bx h3{font-size:clamp(20px,1.8vw,24px);line-height:1.3;letter-spacing:-.02em;font-weight:700}
+.bx p{margin-top:12px;font-size:16px;color:var(--ink2)}
+.bx .vis{margin-top:auto;padding-top:24px}
+.callc{border-radius:24px;background:#fff;border:1px solid var(--line);padding:20px;display:flex;align-items:center;gap:16px}
+.callc .av{width:52px;height:52px;border-radius:26px;background:#c56b7d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex:none}
+.callc .tx{flex:1}.callc b{font-size:18px;display:block}.callc span{font-size:14px;color:var(--ink2)}
+.cbtn{width:52px;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .2s var(--ease)}
+.cbtn:hover{transform:scale(1.06)}
+.cbtn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.chipx.bud{cursor:pointer;color:var(--ac);border-color:rgba(33,96,227,.3)}
+.chipx.bud.on{background:rgba(33,96,227,.1)}
+.cbtn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cbtn.y{background:#2fa36b}.cbtn.n{background:#e5484d}
+.cbtn.n svg{transform:rotate(135deg)}
+.crow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chipx{height:32px;padding:0 12px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--ink2);display:flex;align-items:center}
+.dnb{border-radius:24px;background:#fff;border:1px solid var(--line);padding:16px}
+.dnb .h{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink2)}
+.dnb .h img{width:15px;height:15px}
+.dnb b{display:block;margin-top:6px;font-size:16px}
+.dnb .s{font-size:12px;color:var(--ink2)}
+.dchips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dchip{height:56px;border-radius:8px;padding:8px 12px;background:rgba(33,96,227,.14);color:#14161a;text-align:left;font-size:13px;font-weight:700;transition:background .25s,transform .15s}
+.dchip:active{transform:scale(.97)}
+.dchip small{display:block;font-weight:500;color:#2160E3;font-size:12px}
+.dchip.off{background:#eef0f4}
+.dchip.off small{color:var(--ink3)}
+.dacts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;text-align:center;font-size:12px;color:var(--ink3)}
+.macbar{margin-top:12px;border-radius:16px;background:#fff;border:1px solid var(--line);color:#14161a;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.macbar img{width:16px;height:16px}
+.macbar .pl{margin:0 0 0 auto}
+.macbar .pill{height:28px;padding:0 12px;font-size:12px;cursor:pointer}
+.bhint{margin-top:12px;font-size:13px;color:var(--ink2);min-height:20px;transition:color .3s}
+.bhint.ok{color:var(--ok)}
+.find{display:flex;flex-direction:column;align-items:center;gap:20px}
+.fph{position:relative;width:120px;height:200px;border-radius:24px;background:#2a2c31;padding:6px}
+.fph .s{width:100%;height:100%;border-radius:18px;background:#1e2534;display:flex;align-items:center;justify-content:center}
+.fph .s svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wave{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid var(--ac);opacity:0}
+.ringing .wave{animation:wave 1.8s var(--ease) infinite}
+.ringing .wave:nth-child(2){animation-delay:.6s}.ringing .wave:nth-child(3){animation-delay:1.2s}
+@keyframes wave{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.ringing .fph{animation:shake .5s infinite}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.fstat{font-size:14px;color:var(--ink2);min-height:22px}
+.wake{border-radius:16px;background:#fff;border:1px solid var(--line);color:#14161a;padding:14px}
+.wake .dc{border:0}
+.wake .st{transition:color .3s}
+.wk{display:flex;gap:6px;margin-top:10px}
+.wk span{flex:1;height:32px;border-radius:8px;background:var(--bg1);display:flex;align-items:center;justify-content:center;font-size:12px}
+
+/* more */
+.more{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.mi{background:var(--bg);padding:24px;min-height:176px;transition:background .3s}
+.mi:hover{background:var(--bg1)}
+.mi svg{width:26px;height:26px;stroke:var(--ac);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mi h4{margin-top:16px;font-size:17px;letter-spacing:-.02em}
+.mi p{margin-top:8px;font-size:14px;color:var(--ink2)}
+
+/* film */
+.film{position:relative;margin-top:48px;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--line)}
+.film video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);transition:opacity .3s}
+.play span{width:96px;height:96px;border-radius:48px;background:rgba(255,255,255,.14);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease)}
+.play:hover span{transform:scale(1.08)}
+.play svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.film.on .play{opacity:0;pointer-events:none}
+
+/* trust */
+.trust{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px}
+.tr svg{width:28px;height:28px;stroke:var(--ac);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tr h4{margin-top:16px;font-size:20px;letter-spacing:-.02em}
+.tr p{margin-top:8px;font-size:15px;color:var(--ink2)}
+
+/* start */
+.steps{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.st{position:relative}
+.st{border-radius:24px;background:var(--bg1);padding:32px 24px}
+.st .n{font-size:13px;font-weight:700;color:var(--ac)}
+.st h4{margin-top:12px;font-size:22px;letter-spacing:-.03em}
+.st p{margin-top:10px;font-size:15px;color:var(--ink2)}
+
+/* final */
+.final{position:relative;text-align:center;padding:160px 24px 128px;overflow:hidden}
+.final .logo{margin:0 auto}
+.final h2{margin-top:24px}
+.final .lead{margin:20px auto 0}
+.dl{margin:48px auto 0;max-width:1000px;display:grid;grid-template-columns:1fr 1fr 220px;gap:16px;text-align:left}
+.dcard{position:relative;border-radius:24px;background:#fff;border:1px solid var(--line2);padding:24px;display:flex;flex-direction:column;gap:8px}
+.dcard.hi{border-color:var(--ac);box-shadow:0 0 0 4px rgba(33,96,227,.12)}
+.dcard h3{font-size:24px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.dcard h3 svg{width:24px;height:24px}
+.dcard p{font-size:15px;color:var(--ink2)}
+.dcard .meta{font-size:13px;color:var(--ink3);margin-bottom:20px}
+.dcard .btn{margin-top:auto;align-self:flex-start}
+.final .tabs{margin-top:32px}
+.chnote{margin:16px auto 0;max-width:560px;font-size:15px;color:var(--ink2)}
+.allrel{display:inline-block;margin-top:24px;font-size:15px;color:var(--ac)}
+.qr{border-radius:24px;background:#fff;border:1px solid var(--line2);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:13px;color:var(--ink2);text-align:center}
+.qr img{width:152px;height:152px;border-radius:12px;background:#fff;padding:10px}
+
+/* faq */
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;margin-top:48px;align-items:start}
+.faq{border-top:1px solid var(--line)}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;text-align:left;padding:24px 0;font-size:18px;font-weight:700;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em}
+.fq .px{flex:none;color:var(--ink3);font-size:24px;line-height:1;transition:transform .3s var(--ease)}
+.fq.open .px{transform:rotate(45deg)}
+.fq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.fq.open .a{grid-template-rows:1fr}
+.fq .a>div{overflow:hidden;font-size:16px;color:var(--ink2)}
+.fq.open .a>div{padding-bottom:24px}
+.bug{border-radius:24px;background:var(--card);padding:24px;display:grid;gap:16px}
+.bug h3{font-size:22px;letter-spacing:-.02em}
+.bug .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bug label{display:grid;gap:8px;font-size:13px;font-weight:700;color:var(--ink2)}
+.bug input,.bug select,.bug textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line2);background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.bug textarea{min-height:120px;resize:vertical}
+.bug .ft{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.toast{margin-right:auto;font-size:13px;font-weight:700;color:var(--ok);opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--ink3);font-size:13px}
+footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+footer .brand{font-size:15px;color:var(--ink2)}
+footer .brand img{width:22px;height:22px}
+
+@media (max-width:1000px){
+  .links{display:none}.nr{margin-left:auto}.nav{gap:12px}
+  .wrap{padding:0 20px}
+  .feat{padding:72px 0}.feat .vis2{margin-top:32px;min-height:0}.zin{gap:12px}
+  .dev{margin-top:40px;padding-bottom:24px}.mbk{margin:0 2%;border-radius:12px 12px 0 0}.deck{height:10px}
+  .subnav{top:56px;margin-top:40px}.subnav .wrap{justify-content:flex-start}
+  .steps{grid-template-columns:1fr}
+  .vis2{padding:24px 12px;min-height:0;gap:12px}.vis2 .ar{display:none}
+  .mw2{flex:1 1 0;width:auto;min-width:0}.mw2 .s2{height:300px}
+  .subnav .wrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+  .mp{width:128px;height:264px;border-radius:26px}.mp .s{border-radius:20px}.mp .tm{font-size:32px;top:96px}
+  .mc2,.mc2.w{width:auto;flex:1;min-width:0}
+  .sec{padding:100px 0}
+  .bento{grid-template-columns:1fr}
+  .bx.w4,.bx.w2,.bx.w3{grid-column:auto}
+  .bx{padding:28px;min-height:0}
+  .more{grid-template-columns:1fr 1fr}
+  .trust,.steps{grid-template-columns:1fr}
+  .dl{grid-template-columns:1fr}
+  .qr{display:none}
+  .two,.bug .r2{grid-template-columns:1fr}
+  .callc{gap:10px;padding:14px}.callc .av,.cbtn{width:44px;height:44px}.callc b{font-size:16px}.callc span{font-size:12px}
+  .hero .cta{flex-direction:column;align-items:stretch;width:100%;max-width:360px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:420px){
+  .mp{width:112px;height:232px}.mp .tm{font-size:28px;top:140px}.mc2 .bd{padding:12px}
+  .nr2{flex-wrap:wrap}.nr2 .tx{flex-basis:calc(100% - 40px)}.nr2 .rb{margin-left:40px}
+  .pg2{grid-template-columns:repeat(3,1fr)}.pg2 i:nth-child(n+7){display:none}
+}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap nav">
+  <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">Doppel</a>
+  <div class="links">
+    <a href="#show" data-en="Features">기능</a><a href="#more" data-en="More">더 보기</a><a href="#film" data-en="Video">영상</a><a href="#trust" data-en="Connection and security">연결과 보안</a><a href="#start" data-en="Get started">시작하기</a><a href="#faq">FAQ</a>
+  </div>
+  <div class="nr"><button class="lang" id="lang">EN</button><a class="btn pri sm" href="#download" data-en="Download">다운로드</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="aur"></div>
+  <div class="logo" id="logo1"></div>
+  <h1><span data-en="Your <em>Galaxy</em> on your Mac">Mac에서 쓰는 <em>갤럭시</em></span></h1>
+  <p class="sub fade" data-en="Use your phone screen, notifications, clipboard, photos and files on your Mac.">폰 화면, 알림, 클립보드, 사진과 파일을 Mac에서 다뤄요.</p>
+  <div class="cta fade">
+    <a class="btn pri" id="heroDl" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span data-en="Download for Mac">Mac용 다운로드</span></a>
+    <a class="btn ghost" href="#show"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span data-en="See how it works">작동 방식 보기</span></a>
+  </div>
+  <div class="req fade" data-en="macOS 14 or later, Android 10 or later">macOS 14 이상, Android 10 이상</div>
+  <div class="dev fade" id="dev">
+    <div class="mbk"><div class="scrn"><div class="fit" id="fit"><div class="stage" id="stage">
+        <div class="mb"><b></b><b>Finder</b><span data-en="File">파일</span><span data-en="Edit">편집</span><span data-en="View">보기</span><span data-en="Window">윈도우</span>
+          <div class="r"><div class="mbi" id="mbi"><img src="assets/menubar.png" alt=""></div><span id="clk"></span></div></div>
+        <div class="win"><div class="tl"><i></i><i></i><i></i></div><div class="side" id="side"></div><div class="main"><div class="mh" id="mh"></div><div class="mc" id="mc"></div></div></div>
+        <div class="pop" id="pop"></div><div class="login" id="login"></div><div class="mw" id="mw"></div>
+        <div class="fly" id="fly"></div><div class="keys" id="keys"></div><div class="tap" id="tap"></div>
+        <svg class="cur" id="cur" viewBox="0 0 20 28"><path d="M2 2v20l5-5 4 9 3-1.4-4-8.6h7z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div></div></div></div><div class="deck"></div>
+    <div class="phw" id="phw"><div class="ph"><div class="scr" id="scr"><div class="sb"><span>9:41</span><span>5G 86%</span></div><div class="pun"></div><div class="banner" id="banner"></div><div class="pv" id="pv"></div><div class="cover" id="cover"><div class="rail"><i></i></div><span data-en="Drag the circle to the right end">원을 오른쪽 끝으로 이동</span></div></div></div></div>
+  </div>
+</header>
+<div class="subnav" id="subnav"><div class="wrap" id="subl"></div></div>
+
+<section class="show" id="show"><div id="rows"></div></section>
+
+<section class="sec" id="more2" style="padding-top:80px">
+  <div class="wrap">
+    <div class="bento">
+      <div class="bx w4 rv">
+        <h3><span data-en="Make and answer calls on your Mac">Mac에서 전화 받고 걸기</span><span class="beta" data-en="Beta">베타</span></h3>
+        <p data-en="Answer or decline calls, or call from your contacts and recent calls. Connect the phone and Mac over Bluetooth to talk on your Mac. If wireless earbuds are connected to the phone, answering on the Mac is disabled, so answer on the phone or earbuds.">전화를 받거나 거절하고, 연락처와 최근 통화에서 전화를 걸어요. Mac으로 통화하려면 폰과 Mac을 블루투스로 연결해요. 폰에 무선 이어폰이 연결돼 있으면 Mac에서는 받을 수 없고 폰이나 이어폰으로 받아요.</p>
+        <div class="vis"><div class="callc" id="callc"><div class="av" id="cav"></div><div class="tx"><b id="cname"></b><span id="cstat"></span></div><button class="cbtn n" id="cno" aria-label="decline"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></button><button class="cbtn y" id="cyes" aria-label="answer"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></button></div>
+          <div class="crow"><span class="chipx" data-en="Contacts">연락처</span><span class="chipx" data-en="Recent calls">최근 통화</span><span class="chipx" data-en="Keypad">키패드</span><button class="chipx bud" id="bud"></button></div></div>
+      </div>
+      <div class="bx w2 rv d1">
+        <h3 data-en="Ring the phone from the Mac">Mac에서 폰 울리기</h3>
+        <div class="vis find" id="find"><div style="position:relative"><i class="wave"></i><i class="wave"></i><i class="wave"></i><div class="fph"><div class="s"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg></div></div></div>
+          <button class="btn ghost sm" id="findBtn"></button><div class="fstat" id="fstat"></div></div>
+      </div>
+      <div class="bx w3 rv" id="bank">
+        <h3 data-en="Debugging off for banking apps">은행 앱 쓸 때 디버깅 끄기</h3>
+        <p data-en="Banking apps will not open while debugging is on. In the Doppel notification on the phone, tap “Wireless debugging” and “USB debugging” to turn them off. When finished, tap the same buttons again or click “All” in the Mac menu bar to turn them back on.">디버깅이 켜져 있으면 은행 앱이 열리지 않아요. 폰의 Doppel 알림에서 ‘무선 디버깅’과 ‘USB 디버깅’을 눌러 꺼요. 다 쓰면 같은 버튼을 다시 누르거나 Mac 메뉴 막대의 ‘전체’를 눌러 켜요.</p>
+        <div class="vis"><div class="dnb"><div class="h"><img src="assets/icon-256.png" alt="">Doppel</div><b>MacBook Pro</b><div class="s" data-en="Connected on the same Wi-Fi">같은 Wi-Fi로 연결됨</div>
+          <div class="dchips"><button class="dchip" id="tw"></button><button class="dchip" id="tu"></button></div>
+          <div class="dacts"><span data-en="Send clipboard">클립보드 보내기</span><span data-en="Get clipboard">클립보드 받기</span><span data-en="Open">열기</span><span data-en="Turn off">끄기</span></div></div>
+          <div class="macbar"><img src="assets/menubar.png" alt=""><b style="font-size:13px">Galaxy S25</b><div class="pl"><button class="pill" id="pw"></button><button class="pill" id="pa"></button></div></div>
+          <div class="bhint" id="bhint"></div></div>
+      </div>
+      <div class="bx w3 rv d1">
+        <h3 data-en="Reconnects after sleep">잠자기 뒤 다시 연결</h3>
+        <p data-en="The Mac menu bar shows connection status, battery level and counts for notifications, messages and missed calls.">Mac 메뉴 막대에서 연결 상태와 배터리, 알림 수, 문자 수, 부재중 전화 수를 봐요.</p>
+        <div class="vis"><div class="wake"><div class="dc"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#3a3f48;fill:none;stroke-width:1.8"><rect x="7" y="2" width="10" height="20" rx="2"/></svg><div><b>Galaxy S25</b><div class="st" id="wst"></div><div class="bt" id="wbt"></div></div></div>
+          <div class="wk"><span id="wk1"></span><span id="wk2"></span><span id="wk3"></span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="more" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="h2 rv" data-en="More features">그 밖의 기능</h2>
+    <div class="more rv d2" id="moreGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="film" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="h2 rv" data-en="Watch the video">영상으로 보기</h2>
+    <div class="film rv d2" id="filmBox"><video id="vid" src="assets/doppel_motion_65s.mp4" poster="assets/poster.jpg" playsinline preload="metadata"></video><button class="play" id="play" aria-label="play"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div>
+  </div>
+</section>
+
+<section class="sec" id="trust" style="background:var(--bg1)">
+  <div class="wrap">
+    <h2 class="h2 rv" data-en="Connection and security">연결과 보안</h2>
+    <div class="trust" id="trustGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="start" style="scroll-margin-top:112px">
+  <div class="wrap">
+    <div class="ch2 rv"><h2 class="h2" data-en="How to use">이용 방법</h2></div>
+    <div class="tabs rv" id="tabs"></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="final" id="download">
+  <div class="aur"></div>
+  <div class="logo rv" id="logo2"></div>
+  <h2 class="h2 rv d1" data-en="Download">다운로드</h2>
+  <div class="tabs rv d2" id="chTabs"></div>
+  <p class="chnote rv d2" id="chNote"></p>
+  <div class="dl rv d3">
+    <div class="dcard" id="dmac"><h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Mac</h3><p data-en="macOS 14 or later">macOS 14 이상</p><div class="meta" id="mMac"></div><a class="btn pri" id="aMac" href="https://github.com/JHKS24/doppel-releases/releases" data-en="Download for Mac">Mac용 다운로드</a></div>
+    <div class="dcard" id="dand"><h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.8 3.1A10.6 10.6 0 0012 8.2c-1.7 0-3.3.4-4.8 1L5.4 6.1a.4.4 0 00-.7.4l1.7 3A9.8 9.8 0 002 17.3h20a9.8 9.8 0 00-4.4-7.8zM7.5 14.6a.9.9 0 110-1.8.9.9 0 010 1.8zm9 0a.9.9 0 110-1.8.9.9 0 010 1.8z"/></svg>Android</h3><p data-en="Android 10 or later, with most testing on Galaxy">Android 10 이상, 갤럭시에서 가장 많이 테스트했어요</p><div class="meta" id="mAnd"></div><a class="btn pri" id="aAnd" href="https://github.com/JHKS24/doppel-releases/releases" data-en="Get the APK">APK 받기</a></div>
+    <div class="qr"><img src="assets/qr.svg" alt="QR"><span data-en="Scan the QR code with your phone">폰으로 QR 코드 찍어 받기</span></div>
+  </div>
+  <a class="allrel rv d3" href="https://github.com/JHKS24/doppel-releases/releases" data-en="All versions">모든 버전 보기</a>
+</section>
+
+<section class="sec" id="faq" style="padding-top:80px">
+  <div class="wrap">
+    <h2 class="h2 rv" data-en="Questions">자주 묻는 질문</h2>
+    <div class="two">
+      <div class="faq rv" id="faqList"></div>
+      <form class="bug rv d1" id="bug">
+        <h3 data-en="Report a bug">버그 제보</h3>
+        <div class="r2"><label><span data-en="Area">유형</span><select id="bCat"></select></label><label><span data-en="Connection">연결</span><select id="bRoute"><option>USB</option><option>Wi-Fi</option></select></label></div>
+        <label><span data-en="Devices and versions">기기와 버전</span><input id="bDev" placeholder="MacBook Air M3 (macOS 15) / Galaxy S25 (Android 15)"></label>
+        <label><span data-en="What happened">무슨 일이 있었나요</span><textarea id="bDesc"></textarea></label>
+        <div class="ft"><span class="toast" id="toast"></span><button type="submit" class="btn pri sm" data-en="Copy report">제보 내용 복사</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span class="brand"><img src="assets/icon-256.png" alt="">Doppel</span><span>0.5.37</span><span style="margin-left:auto">GPL-3.0-or-later</span></div></footer>
+
+<script>
+let en = false;
+const T = (ko, e) => en ? e : ko;
+const $ = id => document.getElementById(id);
+const IC = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+  bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>',
+  msg:'<path d="M4 5h16v11H9l-5 4z"/>',
+  call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/>',
+  apps:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+  photo:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
+  file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+  clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  moon:'<path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/>',
+  bank:'<path d="M3 10l9-5 9 5M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+  map:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  wifi:'<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19" r="1"/>',
+  usb:'<path d="M12 2v16M8 6l4-4 4 4M7 11v3l5 3 5-3v-3"/><circle cx="12" cy="20" r="2"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',
+  shot:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><circle cx="12" cy="12" r="3"/>',
+  sound:'<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
+  music:'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  power:'<path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1011 0"/>',
+  lang:'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 3-3 7-7 9"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/>',
+  pin:'<path d="M12 2l3 7 7 .8-5.2 4.8 1.5 7.4L12 18l-6.3 4 1.5-7.4L2 9.8 9 9z"/>',
+  hist:'<path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.3"/><path d="M3 3v4h4M12 7v5l3 2"/>',
+  route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 000-6H9a3 3 0 010-6h7"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  box:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>'
+};
+const svg = (k, c = '') => `<svg viewBox="0 0 24 24" ${c}>${IC[k]}</svg>`;
+
+/* ---------- logo ---------- */
+function mkLogo(host, sid) {
+  const ap = 'M200,112 C170,96 120,88 88,120 C55,153 50,215 68,265 C86,315 120,356 150,358 C170,360 182,350 200,350 C218,350 230,360 250,358 C280,356 314,315 332,265 C350,215 345,153 312,120 C280,88 230,96 200,112 Z';
+  host.innerHTML = `<svg viewBox="0 0 400 400"><defs>
+   <radialGradient id="${sid}s" cx="36%" cy="22%" r="85%"><stop offset="0" stop-color="#fdfdfe"/><stop offset=".42" stop-color="#d6d8dc"/><stop offset=".82" stop-color="#9c9ea4"/><stop offset="1" stop-color="#76787e"/></radialGradient>
+   <radialGradient id="${sid}h" cx="38%" cy="28%" r="78%"><stop offset="0" stop-color="#f8f8fa"/><stop offset=".6" stop-color="#c6c8cd"/><stop offset="1" stop-color="#85878d"/></radialGradient>
+   <linearGradient id="${sid}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040405"/><stop offset="1" stop-color="#303135"/></linearGradient>
+   <clipPath id="${sid}b"><rect x="0" y="205" width="400" height="200"/></clipPath>
+   <clipPath id="${sid}f"><path d="M0,205 L58,205 A142,22 0 0,0 342,205 L400,205 L400,400 L0,400 Z"/></clipPath>
+   <clipPath id="${sid}t"><rect x="0" y="0" width="400" height="205"/></clipPath></defs>
+  <ellipse cx="200" cy="374" rx="118" ry="13" fill="#1a2440" opacity=".2"/>
+  <path d="${ap}" fill="url(#${sid}s)" clip-path="url(#${sid}b)"/>
+  <path d="M58,205 A142,22 0 0,0 342,205" stroke="#8d8f95" stroke-width="2" fill="none"/>
+  <g class="op"><ellipse cx="200" cy="205" rx="142" ry="22" fill="url(#${sid}d)"/>
+   <g class="rb"><line x1="163" y1="188" x2="145" y2="152" stroke="#c9cbd0" stroke-width="10" stroke-linecap="round"/><line x1="237" y1="188" x2="255" y2="152" stroke="#c9cbd0" stroke-width="10" stroke-linecap="round"/>
+    <path d="M124,250 A76,76 0 0,1 276,250 L276,330 L124,330 Z" fill="url(#${sid}h)"/>
+    <g class="eyf"><g class="ey"><circle cx="170" cy="214" r="12.5" fill="#09090a"/><circle cx="230" cy="214" r="12.5" fill="#09090a"/><circle cx="174" cy="209.5" r="3.6" fill="#fff"/><circle cx="234" cy="209.5" r="3.6" fill="#fff"/></g></g></g>
+   <path d="${ap}" fill="url(#${sid}s)" clip-path="url(#${sid}f)"/>
+   <path d="M58,205 A142,22 0 0,0 342,205" stroke="#f4f4f6" stroke-width="3" fill="none" opacity=".75"/></g>
+  <g class="ld"><ellipse class="un" cx="200" cy="205" rx="142" ry="22" fill="#1d1e21"/>
+   <path d="${ap}" fill="url(#${sid}h)" clip-path="url(#${sid}t)"/>
+   <path d="M197,114 C199,92 204,77 214,64" stroke="#b7b9be" stroke-width="15" stroke-linecap="round" fill="none"/>
+   <ellipse cx="148" cy="150" rx="52" ry="20" fill="#fff" opacity=".38" transform="rotate(-28 148 150)"/></g></svg>`;
+  const q = s => host.querySelector(s), op = q('.op'), rb = q('.rb'), ey = q('.ey'), eyf = q('.eyf'), ld = q('.ld'), un = q('.un');
+  const st = { open: 0, peek: 0, blink: 1, ex: 0, ey: 0 };
+  const draw = () => {
+    const o = Math.min(1, st.open * 6);
+    op.setAttribute('opacity', o); un.setAttribute('opacity', o);
+    ld.setAttribute('transform', `translate(0,${-st.open * 14}) rotate(${st.open * 17} 342 205)`);
+    rb.setAttribute('transform', `translate(0,${(1 - st.peek) * 96})`);
+    ey.setAttribute('transform', `translate(0,214) scale(1,${st.blink}) translate(0,-214)`);
+    eyf.setAttribute('transform', `translate(${st.ex},${st.ey})`);
+  };
+  const tween = (k, to, ms) => new Promise(r => { const a = st[k], t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); st[k] = a + (to - a) * e; draw(); p < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
+  draw();
+  return {
+    async intro() { await tween('open', 1, 700); await tween('peek', 1, 650); },
+    async blink() { await tween('blink', .08, 90); await tween('blink', 1, 120); },
+    look(x, y) { st.ex = x; st.ey = y; draw(); },
+    async hide() { await tween('peek', 0, 400); await tween('open', 0, 400); }
+  };
+}
+const L1 = mkLogo($('logo1'), 'a'), L2 = mkLogo($('logo2'), 'b');
+const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(async () => { $('top').classList.add('go'); await L1.intro(); }, rm ? 0 : 250);
+(function blinker() { setTimeout(async () => { await L1.blink(); await L2.blink(); blinker(); }, 2600 + Math.random() * 2600); })();
+addEventListener('pointermove', e => {
+  for (const [L, el] of [[L1, $('logo1')], [L2, $('logo2')]]) {
+    const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .55;
+    const dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 400);
+    L.look(dx / d * 9 * m, dy / d * 6 * m);
+  }
+});
+let l2shown = false;
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !l2shown) { l2shown = true; L2.intro(); } }), { threshold: .5 }).observe($('logo2'));
+addEventListener('scroll', () => $('nav').classList.toggle('solid', scrollY > 40), { passive: true });
+
+/* ---------- static i18n ---------- */
+const KO = new Map();
+function applyLang() {
+  document.documentElement.lang = en ? 'en' : 'ko';
+  $('lang').textContent = en ? '한국어' : 'EN';
+  document.querySelectorAll('[data-en]').forEach(el => { if (!KO.has(el)) KO.set(el, el.innerHTML); el.innerHTML = en ? el.dataset.en : KO.get(el); });
+  document.title = T('Doppel: Mac에서 쓰는 내 갤럭시', 'Doppel: your Galaxy on your Mac');
+  $('clk').textContent = T('오전 9:41', '9:41 AM');
+  renderChapters(); renderMore(); renderTrust(); renderSteps(); renderChannels(); renderFaq(); renderBug(); bankRender(); findRender(); callRender(); wakeRender(); if (s0) play();
+}
+$('lang').onclick = () => { en = !en; applyLang(); };
+if (/Android/i.test(navigator.userAgent)) {
+  $('heroDl').innerHTML = `<span data-en="Get the Android app">Android 앱 받기</span>`;
+  $('dand').classList.add('hi');
+} else $('dmac').classList.add('hi');
+
+/* ---------- stage ---------- */
+const stage = $('stage'), fit = $('fit');
+function scale() { const k = fit.clientWidth / 1000; stage.style.transform = `scale(${k})`; $('phw').style.transform = `scale(${k * (innerWidth < 700 ? 1.05 : .9)})`; fit.style.height = 640 * k + 'px'; document.documentElement.style.setProperty('--ph', 640 * k / 2 + 'px'); }
+addEventListener('resize', scale);
+const SIDE = [['home','홈','Home'],['bell','알림','Alerts'],['msg','문자','Messages'],['call','전화','Calls'],['apps','앱','Apps'],['photo','사진','Photos'],['file','파일','Files'],['clip','클립보드','Clipboard']];
+function side(on, badge = {}) {
+  $('side').innerHTML = SIDE.map(([k, ko, e], i) => `<div class="si ${i === on ? 'on' : ''}">${svg(k)}${T(ko, e)}${badge[i] ? `<span class="n">${badge[i]}</span>` : ''}</div>`).join('') + `<div class="sp"></div><div class="si">${svg('gear')}${T('설정', 'Settings')}</div>`;
+}
+function head(ko, e, sub = '') { $('mh').innerHTML = T(ko, e) + (sub ? `<small>${sub}</small>` : ''); }
+const APPS = [['msg','#2fa36b','메시지','Messages'],['photo','#c75b9b','사진','Photos'],['cam','#58606d','카메라','Camera'],['map','#2a8f9c','지도','Maps'],['bank','#2160E3','은행','Bank'],['chat','#e0a32e','채팅','Chat'],['call','#2fa36b','전화','Phone'],['gear','#58606d','설정','Settings']];
+const homeScreen = () => `<div class="pv home"><div class="clock">9:41</div><div class="date">${T('12월 8일 화요일', 'Tuesday, December 8')}</div><div class="apps">${APPS.map(([k, c, ko, e]) => `<div class="app"><i style="background:${c}">${svg(k)}</i>${T(ko, e)}</div>`).join('')}</div></div>`;
+function phone(html, light) { $('pv').innerHTML = html; $('scr').classList.toggle('lt', !!light); }
+const popHTML = () => `<div class="dc">${svg('phone', 'style="width:18px;height:18px;stroke:#3a3f48;fill:none;stroke-width:1.8"')}<div><b>Galaxy S25</b><div class="st">● ${T('연결됨', 'Connected')}</div><div class="bt">${T('배터리 86%', 'Battery 86%')}</div></div></div>
+  <div class="pl"><span class="pill">${T('무선', 'Wireless')}</span><span class="pill">${T('전체', 'All')}</span></div><div class="pt">${T('바로 하기', 'Quick actions')}</div>
+  <div class="tiles"><div class="tile" id="tScreen">${svg('phone')}${T('폰 화면', 'Phone screen')}</div><div class="tile" id="tClip">${svg('clip')}${T('클립보드 보내기', 'Send clipboard')}</div><div class="tile">${svg('sun')}${T('폰 화면 켜기', 'Wake phone')}</div><div class="tile">${svg('moon')}${T('방해 금지', 'Do Not Disturb')}</div></div>
+  <div class="pt">${T('새 소식', 'New')}</div><div class="nw"><span>${T('알림', 'Alerts')} 3</span><span>${T('문자', 'Texts')} 1</span><span>${T('부재중', 'Missed')} 0</span></div>
+  <div class="pf"><span>${T('Doppel 열기', 'Open Doppel')}</span><span>${T('도우미', 'Helper')}</span><span>${T('설정', 'Settings')}</span><span>${T('종료', 'Quit')}</span></div>`;
+
+let run = 0;
+curTo(330, 600, 0);
+const wait = (ms, id) => new Promise(r => setTimeout(() => r(id === run), ms));
+const R = el => { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = s.width / 1000; return { x: (r.left - s.left + r.width / 2) / k, y: (r.top - s.top + r.height / 2) / k }; };
+function curTo(x, y, ms = 700) { const c = $('cur'); c.style.transitionDuration = ms + 'ms'; c.style.transform = `translate(${x - 3}px,${y - 2}px)`; }
+async function click(el, id) { const p = R(el); curTo(p.x, p.y); if (!await wait(750, id)) return false; const c = $('cur'); c.classList.remove('click'); void c.offsetWidth; c.classList.add('click'); return true; }
+function tapAt(el) { const p = R(el), t = $('tap'); t.style.transition = 'none'; t.style.left = p.x + 'px'; t.style.top = p.y + 'px'; t.style.opacity = 1; t.style.transform = 'scale(.6)'; void t.offsetWidth; t.style.transition = ''; t.style.transform = 'scale(1)'; setTimeout(() => t.style.opacity = 0, 260); }
+function keys(list) { const k = $('keys'); if (!list) return k.classList.remove('in'); k.innerHTML = list.map(s => `<span>${s}</span>`).join(''); k.classList.add('in'); }
+async function fly(text, from, to, id) { const f = $('fly'), a = R(from), b = R(to); f.textContent = text; f.style.transition = 'none'; f.style.transform = `translate(${a.x - 40}px,${a.y - 16}px)`; f.style.opacity = 1; void f.offsetWidth; f.style.transition = ''; f.style.transform = `translate(${b.x - 40}px,${b.y - 16}px) scale(.9)`; const ok = await wait(760, id); f.style.opacity = 0; return ok; }
+const banner = (color, app, text) => { $('banner').innerHTML = `<div class="h"><i style="background:${color}"></i>${app}</div><b>${text}</b>`; $('banner').classList.add('in'); };
+async function openPop(id) { if (!await click($('mbi'), id)) return false; $('mbi').classList.add('on'); $('pop').innerHTML = popHTML(); $('pop').classList.add('in'); return wait(450, id); }
+const closePop = () => { $('pop').classList.remove('in'); $('mbi').classList.remove('on'); };
+function reset() { ['banner', 'pop', 'login', 'mw', 'cover'].forEach(i => $(i).classList.remove('in')); $('mbi').classList.remove('on'); keys(null); $('fly').style.opacity = 0; $('mc').innerHTML = ''; $('mc').className = 'mc'; }
+const chat = (x, light) => `<div class="chat"><div class="hd">${T('지수', 'Jisoo')}</div><div class="b">${T('오늘 7시 맞지?', 'Still 7 tonight?')}</div>${x}<div class="in ci"><span class="phd">${T('메시지', 'Message')}</span></div></div>`;
+const G = ['#4a6fa5,#9ab7d8', '#a5734a,#d8b99a', '#4aa57a,#9ad8b5', '#7a4aa5,#b59ad8', '#a54a5c,#d89aa8', '#4a8ea5,#9acfd8', '#8ea54a,#cfd89a'];
+
+const SCENE0 = async id => { /* 01 phone screen */
+    side(4); head('앱', 'Apps', T('최근 연 앱', 'Recent'));
+    $('mc').innerHTML = `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">${APPS.slice(0, 8).map(([k, c, ko, e], i) => `<div style="text-align:center;font-size:12px" ${i === 5 ? 'id="chatApp"' : ''}><i style="display:flex;width:52px;height:52px;margin:0 auto 6px;border-radius:14px;background:${c};align-items:center;justify-content:center">${svg(k, 'style="width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8"')}</i>${T(ko, e)}</div>`).join('')}</div>`;
+    phone(homeScreen());
+    $('mw').innerHTML = `<div class="t"><i></i>Galaxy S25</div><div class="s">${chat('')}</div>`;
+    if (!await wait(500, id)) return;
+    if (!await click($('chatApp'), id)) return;
+    if (!await wait(200, id)) return;
+    $('mw').classList.add('in'); phone(`<div class="pv">${chat('')}</div>`, true);
+    if (!await wait(700, id)) return;
+    if (!await click(document.querySelector('#mw .ci'), id)) return;
+    const msg = T('응, 먼저 가 있을게', 'Yes, I will be there first');
+    for (let i = 1; i <= msg.length; i++) { document.querySelectorAll('#dev .ci').forEach(n => n.innerHTML = msg.slice(0, i) + '<span class="caret"></span>'); if (!await wait(70, id)) return; }
+    keys(['return']); if (!await wait(400, id)) return; keys(null);
+    document.querySelectorAll('#dev .chat').forEach(c => { c.querySelector('.ci').innerHTML = `<span class="phd">${T('메시지', 'Message')}</span>`; c.querySelector('.b').insertAdjacentHTML('afterend', `<div class="b me">${msg}</div>`); });
+  };
+async function play() { const id = ++run; reset(); await SCENE0(id); }
+
+/* ---------- chapters ---------- */
+const CH = [
+  ['phone', '01', '폰 화면', 'Phone screen', '앱 화면에서 폰 앱을 누르면 Mac 창으로 열려요. 트랙패드로 누르고 Mac 키보드로 입력해요.', 'Click a phone app in Apps and it opens in a Mac window. Click with the trackpad, type on the Mac keyboard.',
+    [['Mac 입력 언어를 바꾸면 폰 키보드도 따라 바뀌어요', 'Switch the Mac input language and the phone keyboard follows'], ['화면 가리기를 켜면 폰 화면이 검게 가려지고 터치가 막혀요', 'When screen hiding is on, the phone screen goes black and touch input is blocked']]],
+  ['bell', '02', '알림', 'Notifications', '폰 알림을 Mac에서 보고 답장해요.', 'View and reply to phone notifications on your Mac.',
+    [['알림 받을 앱을 골라요', 'Pick which apps notify you'], ['민감한 알림 내용은 숨겨요', 'Hide sensitive notification content']]],
+  ['clip', '03', '클립보드', 'Clipboard', '복사한 글과 이미지를 Mac과 폰 사이에 옮겨요. 인증번호 문자가 오면 복사 버튼이 떠서 Mac에 바로 붙여 넣어요.', 'Move copied text and images between your Mac and phone. When a verification code arrives, a copy button appears so you can paste it on your Mac.',
+    [['Mac에서는 메뉴 막대의 ‘클립보드 보내기’, 폰에서는 Doppel 알림의 ‘보내기’와 ‘받기’를 써요', 'Use “Send clipboard” in the Mac menu bar, and “Send” and “Get” in the phone’s Doppel notification'], ['자동 공유를 켜면 글과 이미지가 옮겨져요', 'Enable automatic sharing to transfer text and images'], ['Mac에서 폰으로, 폰에서 Mac으로 보내기를 따로 켜요', 'Turn on sharing from Mac to phone and from phone to Mac separately'], ['고정 항목을 포함해 최근 50개를 기록해요', 'Keeps the last 50, pins included']]],
+  ['photo', '04', '사진과 파일', 'Photos and files', '최근 사진을 보고 폰의 파일을 받아요. 받은 파일은 원본 그대로 다운로드 폴더의 Doppel에 저장돼요.', 'Browse recent photos and download files from your phone. Files are saved unchanged in Downloads/Doppel.',
+    [['연결이 끊겨도 이어서 받아요', 'Resumes after a dropped connection'], ['저장 폴더는 설정에서 바꿔요', 'Change the save folder in Settings']]]
+];
+const sl = ms => new Promise(r => setTimeout(r, rm ? 0 : ms));
+const shown = new Set();
+const mac = (ko, e, body, w = '') => `<div class="mc2 ${w}"><div class="h"><i></i><i></i><i></i><b>${T(ko, e)}</b></div><div class="bd">${body}</div></div>`;
+const AR = `<svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const VIS = [
+  () => `<div class="mp"><div class="s"><div class="cv" id="v0c" style="opacity:0;transition:opacity .5s"><i></i>${T('Mac에서 쓰는 중', 'In use on the Mac')}</div></div></div>${AR}<div class="mw2"><div class="t"><i></i>Galaxy S25</div><div class="s2" id="v0m">${chat('')}</div></div>`,
+  () => `<div class="mp"><div class="s"><div class="tm">9:41</div><div class="nb" id="v2b"><small>${T('채팅', 'Chat')}</small>${T('지수: 사진 잘 받았어!', 'Jisoo: Got the photos!')}</div></div></div>${AR}` +
+    mac('알림', 'Alerts', `<div class="nl" id="v2l"><div class="nr2"><span class="ai" style="background:#58606d">${svg('box')}</span><div class="tx"><b>${T('배달', 'Delivery')}</b><small>${T('5분 전', '5m')}</small><div>${T('주문하신 음식이 출발했어요', 'Your order is on the way')}</div></div></div></div>`, 'w'),
+  () => `<div class="mp"><div class="s"><div class="tm">9:41</div><div class="nb" id="v1b"><small>${T('메시지', 'Messages')}</small>${T('[은행] 인증번호 849201', '[Bank] Code 849201')}</div></div></div>${AR}` +
+    mac('문자', 'Messages', `<div class="bub" style="max-width:none">${T('[은행] 인증번호 849201을 입력해 주세요.', '[Bank] Enter code 849201.')}<br><span class="vc" id="v1c">${svg('clip', 'style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"')}849201 ${T('복사', 'Copy')}</span></div>
+      <div><b>${T('본인 확인', 'Verify it is you')}</b></div><div class="otp" id="v1o">${'<span></span>'.repeat(6)}</div><div class="okm" id="v1k">✓ ${T('인증되었어요', 'Verified')}</div>`),
+  () => `<div class="mp"><div class="s"><div class="view"></div><div class="fl" id="v4f"></div><div class="sh"></div></div></div>${AR}` +
+    mac('사진', 'Photos', `<div class="pg2" id="v4g">${['#c8d2e0', '#d9c7b4', '#bcd4c4', '#d4c3dc', '#dcc0c6', '#bfd6dc', '#d3d8bc', '#cfd3da'].map(c => `<i style="background:${c}"></i>`).join('')}</div>
+      <div class="fr" style="margin-top:0"><span class="fi">${svg('file')}</span><div class="tx"><b>IMG_2041.mp4</b><small id="v4s">${T('받는 중, 184MB', 'Receiving, 184 MB')}</small><div class="bar"><i id="v4b"></i></div></div></div>`)
+];
+const RUN = [
+  async () => { await sl(600); $('v0c').style.opacity = 1; await sl(700); const ci = $('v0m').querySelector('.ci'), m = T('응, 먼저 가 있을게', 'Yes, I will be there first');
+    for (let i = 1; i <= m.length; i++) { ci.textContent = m.slice(0, i); await sl(70); } await sl(400);
+    ci.innerHTML = `<span class="phd">${T('메시지', 'Message')}</span>`; $('v0m').querySelector('.b').insertAdjacentHTML('afterend', `<div class="b me">${m}</div>`); },
+  async () => { await sl(500); $('v2b').classList.add('in'); await sl(700);
+    $('v2l').insertAdjacentHTML('afterbegin', `<div class="nr2 new"><span class="ai" style="background:#e0a32e">${svg('chat')}</span><div class="tx"><b>${T('지수', 'Jisoo')}</b><small>${T('방금', 'now')}</small><div>${T('사진 잘 받았어!', 'Got the photos!')}</div><div id="v2w"></div></div><span class="rb">${T('답장', 'Reply')}</span></div>`);
+    await sl(900); $('v2w').innerHTML = `<div class="rf"><span id="v2t"></span><span class="caret"></span><span class="s">${T('보내기', 'Send')}</span></div>`;
+    const m = T('고마워! 이따 봐', 'Thanks! See you later'); for (let i = 1; i <= m.length; i++) { $('v2t').textContent = m.slice(0, i); await sl(60); }
+    await sl(500); $('v2w').innerHTML = `<div style="margin-top:8px;color:#1f9d55;font-weight:700">✓ ${T('답장을 보냈어요', 'Reply sent')}</div>`; },
+  async () => { await sl(500); $('v1b').classList.add('in'); await sl(900); $('v1c').classList.add('done'); $('v1c').textContent = '✓ ' + T('복사됨', 'Copied');
+    await sl(500); $('v1o').classList.add('f'); for (const [n, d] of [...'849201'].entries()) { $('v1o').children[n].textContent = d; await sl(90); } await sl(300); $('v1k').style.opacity = 1; },
+  async () => { await sl(500); $('v4f').style.opacity = .9; await sl(150); $('v4f').style.opacity = 0; await sl(500);
+    const f = $('v4g').children[0]; f.style.background = '#8aa7cf'; f.innerHTML = `<em>${T('방금', 'Now')}</em>`; if (!rm) f.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.16,1,.3,1)' });
+    await sl(300); $('v4b').style.width = '100%'; await sl(1600); $('v4s').innerHTML = `<span style="color:#1f9d55;font-weight:700">✓ ${T('다운로드/<wbr>Doppel에 저장했어요', 'Saved to Downloads/<wbr>Doppel')}</span>`; }
+];
+function renderChapters() {
+  $('rows').innerHTML = CH.map(([ic, n, k, e, pk, pe, li], i) => `<div class="feat ${i % 2 ? 'alt' : ''}" id="f${i}"><div class="wrap"><div class="fh rv in"><div class="no">${n}</div><h2 class="h2">${T(k, e)}</h2><p>${T(pk, pe)}</p></div>
+    <div class="vis2 zin" data-v="${i}">${VIS[i]()}</div><div class="minis">${li.map(([a, b]) => `<div class="mini">${svg('check')}${T(a, b)}</div>`).join('')}</div></div></div>`).join('');
+  $('subl').innerHTML = CH.map(([, , k, e], i) => `<a href="#f${i}" data-s="f${i}">${T(k, e)}</a>`).join('') + `<a href="#start" data-s="start">${T('이용 방법', 'How to use')}</a>`;
+  document.querySelectorAll('.vis2').forEach(v => { const i = +v.dataset.v; if (shown.has(i)) RUN[i](); else vio.observe(v); });
+  document.querySelectorAll('.feat,#start').forEach(x => sio.observe(x));
+}
+const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#subl a').forEach(a => { const on = a.dataset.s === e.target.id; a.classList.toggle('on', on); if (on) { const l = $('subl'); l.scrollTo({ left: a.offsetLeft - (l.clientWidth - a.offsetWidth) / 2, behavior: rm ? 'auto' : 'smooth' }); } }); }), { rootMargin: '-45% 0px -50% 0px' });
+const vio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.v; vio.unobserve(e.target); shown.add(i); RUN[i](); }), { threshold: .45 });
+let s0 = false;
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !s0) { s0 = true; play(); } }), { threshold: .4 }).observe($('fit'));
+
+/* ---------- bento ---------- */
+let bw = true, bu = true;
+function bankRender() {
+  const on = (el, v, ko, e) => { el.classList.toggle('off', !v); el.innerHTML = `${T(ko, e)}<small>${v ? T('켜짐', 'On') : T('꺼짐', 'Off')}</small>`; };
+  on($('tw'), bw, '무선 디버깅', 'Wireless debugging'); on($('tu'), bu, 'USB 디버깅', 'USB debugging');
+  $('pw').textContent = T('무선', 'Wireless'); $('pa').textContent = T('전체', 'All');
+  $('pw').classList.toggle('off', !bw); $('pa').classList.toggle('off', !(bw && bu));
+  const off = !bw && !bu;
+  $('bhint').textContent = off ? T('은행 앱을 열 수 있어요', 'Banking apps open now') : '';
+  $('bhint').classList.toggle('ok', off);
+}
+$('tw').onclick = () => { bw = !bw; bankRender(); };
+$('tu').onclick = () => { bu = !bu; bankRender(); };
+$('pa').onclick = () => { bw = bu = true; bankRender(); };
+$('pw').onclick = () => { bw = true; bankRender(); };
+let ringing = false;
+function findRender() {
+  $('find').classList.toggle('ringing', ringing);
+  $('findBtn').textContent = ringing ? T('멈추기', 'Stop') : T('폰 찾기', 'Find phone');
+  $('fstat').textContent = ringing ? T('폰을 찾는 중이에요', 'Ringing your phone') : T('눌러서 울려 보세요', 'Click to ring it');
+}
+$('findBtn').onclick = () => { ringing = !ringing; findRender(); };
+let call = 0, callT = 0, callTimer = 0, bud = false;
+function callRender() {
+  $('cname').textContent = T('엄마', 'Mom'); $('cav').textContent = T('엄', 'M');
+  const s = [bud ? T('무선 이어폰이 연결되어 있어 폰에서 받아요', 'Earbuds connected, answer on the phone') : T('전화가 왔어요', 'Incoming call'), `${T('통화 중', 'On call')} 0:${String(callT).padStart(2, '0')} · ${T('Mac 출력', 'Mac output')}`, T('거절했어요', 'Declined')][call];
+  $('cstat').textContent = s;
+  $('cyes').disabled = bud; $('bud').classList.toggle('on', bud);
+  $('bud').textContent = `${bud ? '✓ ' : ''}${T('무선 이어폰 연결', 'Earbuds connected')}`;
+  $('cyes').style.display = call === 0 ? '' : 'none';
+  $('cno').style.display = call === 2 ? 'none' : '';
+}
+$('cyes').onclick = () => { call = 1; callT = 0; clearInterval(callTimer); callTimer = setInterval(() => { callT++; callRender(); }, 1000); callRender(); };
+$('bud').onclick = () => { bud = !bud; if (bud && call === 1) { clearInterval(callTimer); call = 0; } callRender(); };
+$('cno').onclick = () => { clearInterval(callTimer); call = call === 1 ? 0 : 2; callRender(); if (call === 2) setTimeout(() => { call = 0; callRender(); }, 2400); };
+function wakeRender() {
+  $('wst').textContent = T('● 연결됨', '● Connected'); $('wst').style.color = '#1f9d55';
+  $('wbt').textContent = T('배터리 86%', 'Battery 86%');
+  $('wk1').textContent = `${T('알림', 'Notifications')} 3`; $('wk2').textContent = `${T('문자', 'Messages')} 1`; $('wk3').textContent = `${T('부재중', 'Missed')} 0`;
+}
+
+/* ---------- lists ---------- */
+function renderMore() {
+  const M = [
+    ['sound', '폰 소리를 Mac으로', 'Phone audio on the Mac', '폰 화면을 여는 동안 소리가 Mac 스피커로 나와요.', 'While the phone screen is open, sound plays on the Mac.'],
+    ['shot', '스크린샷', 'Screenshots', '폰 화면 창에서 찍으면 Mac에 저장돼요.', 'Take one in the phone window and it is saved on the Mac.'],
+    ['sun', 'Mac에서 폰 화면 켜고 끄기', 'Turn the phone screen on and off from your Mac', '', ''],
+    ['moon', '방해 금지', 'Do Not Disturb', 'Mac에서 폰의 방해 금지 모드를 켜고 꺼요.', 'Turn the phone’s Do Not Disturb on and off from your Mac.'],
+    ['music', '음악 제어', 'Music controls', '폰에서 재생 중인 음악을 Mac에서 넘기고 멈춰요.', 'Skip and pause music playing on your phone from your Mac.'],
+    ['map', '폰에서 Mac 찾기', 'Find the Mac', '허용해 두면 폰에서 Mac을 울릴 수 있어요.', 'Once allowed, you can ring your Mac from your phone.'],
+    ['msg', '문자', 'Messages', 'SMS와 MMS를 Mac에서 읽고 보내요. 첨부파일과 듀얼 SIM도 돼요.', 'Read and send SMS and MMS on your Mac, with attachments and dual SIM.'],
+    ['lang', '한국어와 영어', 'Korean and English', '앱 언어를 기기마다 골라요.', 'Choose the app language on each device.']
+  ];
+  $('moreGrid').innerHTML = M.map(([ic, a, b, c, d]) => `<div class="mi">${svg(ic)}<h4>${T(a, b)}</h4>${c ? `<p>${T(c, d)}</p>` : ''}</div>`).join('');
+}
+function renderTrust() {
+  const TR = [
+    ['usb', 'USB 또는 같은 Wi-Fi', 'USB or the same Wi-Fi', 'Mac과 폰을 USB나 같은 Wi-Fi로 직접 연결해요. 서버나 계정이 필요 없어요.', 'Connect your Mac and phone directly over USB or the same Wi-Fi, without a server or an account.'],
+    ['route', '연결 자동 전환', 'Automatic connection switching', '연결 가능한 방식을 쓰고, 더 나은 방식을 다시 쓸 수 있으면 바꿔요.', 'Doppel uses an available connection and switches when a better one becomes available again.'],
+    ['lock', '인터넷 연결', 'Internet connection', 'Mac과 폰이 다른 네트워크에 있으면 따로 설정해요. 종단 간 암호화로 중계 서버는 내용을 읽을 수 없어요.', 'Connecting across different networks needs extra setup. End-to-end encryption keeps the relay server from reading the contents.'],
+    ['shield', '진단 로그', 'Diagnostic logs', '전화번호, 문자 내용, 키를 남기지 않아요.', 'Phone numbers, message text and keys are not recorded.'],
+    ['box', '추가 설치 없음', 'Nothing else to install', 'VPN이나 다른 연결 앱 없이 Mac 앱과 폰 앱만 있으면 돼요.', 'You only need the Mac and phone apps, without a VPN or another connection app.']
+  ];
+  $('trustGrid').innerHTML = TR.map(([ic, a, b, c, d], i) => `<div class="tr rv in">${svg(ic)}<h4>${T(a, b)}</h4><p>${T(c, d)}</p></div>`).join('');
+}
+let tab = 0;
+function renderSteps() {
+  const A = ['Mac 앱 설치', 'Install on the Mac', 'Doppel을 응용 프로그램 폴더로 옮겨 열고 단계별 안내를 따라가요.', 'Move Doppel to Applications, open it and follow the step-by-step guide.'],
+    B = ['폰 앱 설치', 'Install on the phone', '폰으로 QR 코드를 찍거나 이 페이지를 열어 APK를 받아요.', 'Scan the QR code or open this page on your phone to download the APK.'];
+  const TB = [
+    ['무선으로 연결', 'Wireless', [A, B, ['페어링 코드 입력', 'Enter the pairing code', 'Android 11 이상에서 폰의 무선 디버깅을 열고 ‘페어링 코드로 기기 페어링’을 누른 뒤 6자리 코드를 Mac에 입력해요.', 'On Android 11 or later, open Wireless debugging on the phone, tap “Pair device with pairing code” and enter the 6-digit code on your Mac.']]],
+    ['USB로 연결', 'USB', [A, B, ['케이블 연결', 'Connect the cable', '폰의 USB 디버깅을 켜고 케이블로 Mac에 연결한 뒤 폰에 뜨는 창에서 허용을 눌러요. Android 10은 처음 한 번 이렇게 연결해요.', 'Turn on USB debugging on the phone, connect it to the Mac with a cable and tap Allow on the phone. Android 10 connects this way the first time.']]]
+  ];
+  $('tabs').innerHTML = TB.map(([k, e], i) => `<button class="${i === tab ? 'on' : ''}" data-t="${i}">${T(k, e)}</button>`).join('');
+  $('steps').innerHTML = TB[tab][2].map(([a, b, c, d], i) => `<div class="st rv in"><div class="n">0${i + 1}</div><h4>${T(a, b)}</h4><p>${T(c, d)}</p></div>`).join('');
+}
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = +b.dataset.t; renderSteps(); } };
+let chan = 0, rels = null;
+const CHS = [['안정', 'Stable', '대부분의 사용자에게 권해요. 충분히 써 본 판이에요.', 'Recommended for most people. Versions that have been used for a while.', r => !r.prerelease],
+  ['최신', 'Latest', '새 기능을 먼저 써요. 아직 덜 다듬어졌을 수 있어요.', 'Try new features first. They may be less polished.', () => true]];
+const ver = t => t.replace(/^v/, '').split('.').map(Number);
+const newer = (a, b) => { const x = ver(a.tag_name), y = ver(b.tag_name); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+function renderChannels() {
+  $('chTabs').innerHTML = CHS.map(([k, e], i) => `<button class="${i === chan ? 'on' : ''}" data-c="${i}">${T(k, e)}</button>`).join('');
+  $('chNote').textContent = T(CHS[chan][2], CHS[chan][3]);
+  const r = (rels || []).filter(x => !x.draft && CHS[chan][4](x)).reduce((a, b) => !a || newer(b, a) ? b : a, null);
+  for (const [ext, m, a] of [['.dmg', 'mMac', 'aMac'], ['.apk', 'mAnd', 'aAnd']]) {
+    const f = r && r.assets.find(x => x.name.endsWith(ext));
+    $(m).textContent = f ? `Doppel ${r.tag_name.replace(/^v/, '')}, ${new Date(r.published_at).toLocaleDateString(en ? 'en-US' : 'ko-KR')}` : rels ? T('아직 올라온 판이 없어요', 'No release yet') : T('불러오는 중', 'Loading');
+    $(a).href = f ? f.browser_download_url : 'https://github.com/JHKS24/doppel-releases/releases';
+  }
+}
+$('chTabs').onclick = e => { const b = e.target.closest('button'); if (b) { chan = +b.dataset.c; renderChannels(); } };
+fetch('https://api.github.com/repos/JHKS24/doppel-releases/releases?per_page=30').then(r => r.ok ? r.json() : []).catch(() => []).then(j => { rels = j; renderChannels(); });
+function renderFaq() {
+  const Q = [
+    ['디버깅을 끄면 무엇이 멈추나요?', 'Which features stop working while debugging is off?', '폰 화면과 화면 가리기, 폰에서 복사한 내용의 자동 감지가 멈춰요. 알림, 문자, 파일, 클립보드 보내기는 계속 쓸 수 있어요.', 'The phone screen, screen hiding and automatic detection of copying on the phone stop working. Notifications, messages, files and clipboard sending keep working.'],
+    ['폰 화면 가리기는 어떻게 풀어요?', 'How do I stop hiding the phone screen?', '화면의 원을 오른쪽 끝으로 밀거나 전원 버튼을 누르면 풀려요. 전화가 오거나 연결이 끊겨도 풀려요.', 'Drag the circle all the way right or press the power button. The screen also returns when a call comes in or the connection drops.']
+  ];
+  $('faqList').innerHTML = Q.map(([a, b, c, d], i) => `<div class="fq ${i ? '' : 'open'}"><button type="button"><span>${T(a, b)}</span><span class="px">+</span></button><div class="a"><div>${T(c, d)}</div></div></div>`).join('');
+  document.querySelectorAll('.fq button').forEach(b => b.onclick = () => b.parentElement.classList.toggle('open'));
+}
+function renderBug() {
+  $('bCat').innerHTML = [['연결 (USB, Wi-Fi)', 'Connection (USB, Wi-Fi)'], ['폰 화면', 'Phone screen'], ['문자, 알림, 전화', 'Messages, notifications, calls'], ['클립보드, 사진, 파일', 'Clipboard, photos, files'], ['디버깅 끄고 켜기', 'Debugging on and off']].map(([a, b]) => `<option>${T(a, b)}</option>`).join('');
+  $('bDesc').placeholder = T('무엇을 했고, 무엇을 기대했고, 실제로 어떻게 됐는지 순서대로 적어 주세요.', 'What you did, what you expected, and what happened.');
+}
+$('bug').onsubmit = e => {
+  e.preventDefault();
+  const txt = `[Doppel 0.5.37]\n- ${T('유형', 'Area')}: ${$('bCat').value}\n- ${T('연결', 'Connection')}: ${$('bRoute').value}\n- ${T('기기', 'Devices')}: ${$('bDev').value || '-'}\n- ${T('내용', 'Details')}: ${$('bDesc').value || '-'}`;
+  navigator.clipboard.writeText(txt).then(() => { $('toast').textContent = T('복사했어요', 'Copied'); $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2400); });
+};
+$('play').onclick = () => { $('filmBox').classList.add('on'); $('vid').controls = true; $('vid').play(); };
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('in')), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+scale(); applyLang(); wakeRender();
+</script>
+</body>
+</html>
