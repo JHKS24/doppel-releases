@@ -570,7 +570,7 @@ footer .brand img{width:22px;height:22px}
   </div>
 </section>
 
-<footer><div class="wrap"><span class="brand"><img src="assets/icon-256.png" alt="">Doppel</span><span>0.5.37</span><span style="margin-left:auto">GPL-3.0-or-later</span></div></footer>
+<footer><div class="wrap"><span class="brand"><img src="assets/icon-256.png" alt="">Doppel</span><span id="fver"></span><span style="margin-left:auto">GPL-3.0-or-later</span></div></footer>
 
 <script>
 let en = false;
@@ -881,6 +881,7 @@ $('chTabs').onclick = e => { const b = e.target.closest('button'); if (b) { chan
 fetch('https://api.github.com/repos/JHKS24/doppel-releases/releases?per_page=30').then(r => r.ok ? r.json() : []).catch(() => []).then(j => {
   rels = j; renderChannels();
   const r = j.filter(x => !x.draft && !x.prerelease).reduce((a, b) => !a || newer(b, a) ? b : a, null);
+  if (r) $('fver').textContent = r.tag_name.replace(/^v/, '');
   for (const [ext, id] of [['.dmg', 'heroDl'], ['.apk', 'heroAnd']]) { const f = r && r.assets.find(x => x.name.endsWith(ext)); if (f) $(id).href = f.browser_download_url; }
 });
 function renderFaq() {
@@ -897,7 +898,7 @@ function renderBug() {
 }
 $('bug').onsubmit = e => {
   e.preventDefault();
-  const txt = `[Doppel 0.5.37]\n- ${T('유형', 'Area')}: ${$('bCat').value}\n- ${T('연결', 'Connection')}: ${$('bRoute').value}\n- ${T('기기', 'Devices')}: ${$('bDev').value || '-'}\n- ${T('내용', 'Details')}: ${$('bDesc').value || '-'}`;
+  const txt = `[Doppel ${$('fver').textContent}]\n- ${T('유형', 'Area')}: ${$('bCat').value}\n- ${T('연결', 'Connection')}: ${$('bRoute').value}\n- ${T('기기', 'Devices')}: ${$('bDev').value || '-'}\n- ${T('내용', 'Details')}: ${$('bDesc').value || '-'}`;
   navigator.clipboard.writeText(txt).then(() => { $('toast').textContent = T('복사했어요', 'Copied'); $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2400); });
 };
 $('play').onclick = () => { $('filmBox').classList.add('on'); $('vid').controls = true; $('vid').play(); };
