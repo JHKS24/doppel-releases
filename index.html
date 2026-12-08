@@ -275,7 +275,7 @@ nav.solid{background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(2
 .sec{padding:160px 0}
 .bento{margin-top:64px;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .bx{position:relative;border-radius:24px;background:var(--bg1);padding:32px;overflow:hidden;min-height:400px;display:flex;flex-direction:column}
-.bx.w4{grid-column:span 4}.bx.w2{grid-column:span 2}.bx.w3{grid-column:span 3}
+.bx.w6{grid-column:span 6}.bx.w4{grid-column:span 4}.bx.w2{grid-column:span 2}.bx.w3{grid-column:span 3}
 .bx h3{font-size:clamp(20px,1.8vw,24px);line-height:1.3;letter-spacing:-.02em;font-weight:700}
 .bx p{margin-top:12px;font-size:16px;color:var(--ink2)}
 .bx .vis{margin-top:auto;padding-top:24px}
@@ -310,17 +310,6 @@ nav.solid{background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(2
 .macbar .pill{height:28px;padding:0 12px;font-size:12px;cursor:pointer}
 .bhint{margin-top:12px;font-size:13px;color:var(--ink2);min-height:20px;transition:color .3s}
 .bhint.ok{color:var(--ok)}
-.find{display:flex;flex-direction:column;align-items:center;gap:20px}
-.fph{position:relative;width:120px;height:200px;border-radius:24px;background:#2a2c31;padding:6px}
-.fph .s{width:100%;height:100%;border-radius:18px;background:#1e2534;display:flex;align-items:center;justify-content:center}
-.fph .s svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wave{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid var(--ac);opacity:0}
-.ringing .wave{animation:wave 1.8s var(--ease) infinite}
-.ringing .wave:nth-child(2){animation-delay:.6s}.ringing .wave:nth-child(3){animation-delay:1.2s}
-@keyframes wave{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.4);opacity:0}}
-.ringing .fph{animation:shake .5s infinite}
-@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-.fstat{font-size:14px;color:var(--ink2);min-height:22px}
 .wake{border-radius:16px;background:#fff;border:1px solid var(--line);color:#14161a;padding:14px}
 .wake .dc{border:0}
 .wake .st{transition:color .3s}
@@ -328,8 +317,7 @@ nav.solid{background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(2
 .wk span{flex:1;height:32px;border-radius:8px;background:var(--bg1);display:flex;align-items:center;justify-content:center;font-size:12px}
 
 .more{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.mi{background:var(--bg);padding:24px;min-height:176px;transition:background .3s}
-.mi:hover{background:var(--bg1)}
+.mi{background:var(--bg);padding:24px;min-height:176px}
 .mi svg{width:26px;height:26px;stroke:var(--ac);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .mi h4{margin-top:16px;font-size:17px;letter-spacing:-.02em}
 .mi p{margin-top:8px;font-size:14px;color:var(--ink2)}
@@ -411,7 +399,7 @@ footer .brand img{width:22px;height:22px}
   .mc2,.mc2.w{width:auto;flex:1;min-width:0}
   .sec{padding:100px 0}
   .bento{grid-template-columns:1fr}
-  .bx.w4,.bx.w2,.bx.w3{grid-column:auto}
+  .bx.w6,.bx.w4,.bx.w2,.bx.w3{grid-column:auto}
   .bx{padding:28px;min-height:0}
   .more{grid-template-columns:1fr 1fr}
   .trust,.steps{grid-template-columns:1fr}
@@ -466,16 +454,11 @@ footer .brand img{width:22px;height:22px}
 <section class="sec" id="more2" style="padding-top:80px">
   <div class="wrap">
     <div class="bento">
-      <div class="bx w4 rv">
+      <div class="bx w6 rv">
         <h3><span data-en="Make and answer calls on your Mac">Mac에서 전화 받고 걸기</span><span class="beta" data-en="Beta">베타</span></h3>
         <p data-en="Answer or decline calls, or call from your contacts and recent calls. Connect the phone and Mac over Bluetooth to talk on your Mac. If wireless earbuds are connected to the phone, answering on the Mac is disabled, so answer on the phone or earbuds.">전화를 받거나 거절하고, 연락처와 최근 통화에서 전화를 걸어요. Mac으로 통화하려면 폰과 Mac을 블루투스로 연결해요. 폰에 무선 이어폰이 연결돼 있으면 Mac에서는 받을 수 없고 폰이나 이어폰으로 받아요.</p>
         <div class="vis"><div class="callc" id="callc"><div class="av" id="cav"></div><div class="tx"><b id="cname"></b><span id="cstat"></span></div><button class="cbtn n" id="cno" aria-label="decline"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></button><button class="cbtn y" id="cyes" aria-label="answer"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></button></div>
           <div class="crow"><span class="chipx" data-en="Contacts">연락처</span><span class="chipx" data-en="Recent calls">최근 통화</span><span class="chipx" data-en="Keypad">키패드</span><button class="chipx bud" id="bud"></button></div></div>
-      </div>
-      <div class="bx w2 rv d1">
-        <h3 data-en="Ring the phone from the Mac">Mac에서 폰 울리기</h3>
-        <div class="vis find" id="find"><div style="position:relative"><i class="wave"></i><i class="wave"></i><i class="wave"></i><div class="fph"><div class="s"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg></div></div></div>
-          <button class="btn ghost sm" id="findBtn"></button><div class="fstat" id="fstat"></div></div>
       </div>
       <div class="bx w3 rv" id="bank">
         <h3 data-en="Debugging off for banking apps">은행 앱 쓸 때 디버깅 끄기</h3>
@@ -675,7 +658,7 @@ function applyLang() {
   document.title = T('Doppel: Mac에서 쓰는 내 갤럭시', 'Doppel: your Galaxy on your Mac');
   $('clk').textContent = T('오전 9:41', '9:41 AM');
   $('relLink').href = en ? 'releases.html?lang=en' : 'releases.html';
-  renderChapters(); renderMore(); renderTrust(); renderSteps(); renderChannels(); renderFaq(); renderBug(); bankRender(); findRender(); callRender(); wakeRender(); if (s0) play();
+  renderChapters(); renderMore(); renderTrust(); renderSteps(); renderChannels(); renderFaq(); renderBug(); bankRender(); callRender(); wakeRender(); if (s0) play();
 }
 $('lang').onclick = () => { en = !en; applyLang(); };
 if (/Android/i.test(navigator.userAgent)) {
@@ -783,7 +766,7 @@ function renderChapters() {
   document.querySelectorAll('.vis2').forEach(v => { const i = +v.dataset.v; if (shown.has(i)) RUN[i](); else vio.observe(v); });
   document.querySelectorAll('.feat,#start').forEach(x => sio.observe(x));
 }
-const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('#subl a').forEach(a => { const on = a.dataset.s === e.target.id; a.classList.toggle('on', on); if (on) { const l = $('subl'); l.scrollTo({ left: a.offsetLeft - (l.clientWidth - a.offsetWidth) / 2, behavior: rm ? 'auto' : 'smooth' }); } }); }), { rootMargin: '-45% 0px -50% 0px' });
+const sio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) { const a = document.querySelector(`#subl a[data-s="${e.target.id}"]`); if (a) a.classList.remove('on'); } else document.querySelectorAll('#subl a').forEach(a => { const on = a.dataset.s === e.target.id; a.classList.toggle('on', on); if (on) { const l = $('subl'); l.scrollTo({ left: a.offsetLeft - (l.clientWidth - a.offsetWidth) / 2, behavior: rm ? 'auto' : 'smooth' }); } }); }), { rootMargin: '-45% 0px -50% 0px' });
 const vio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.v; vio.unobserve(e.target); shown.add(i); RUN[i](); }), { threshold: .45 });
 let s0 = false;
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !s0) { s0 = true; play(); } }), { threshold: .4 }).observe($('fit'));
@@ -802,13 +785,6 @@ $('tw').onclick = () => { bw = !bw; bankRender(); };
 $('tu').onclick = () => { bu = !bu; bankRender(); };
 $('pa').onclick = () => { bw = bu = true; bankRender(); };
 $('pw').onclick = () => { bw = true; bankRender(); };
-let ringing = false;
-function findRender() {
-  $('find').classList.toggle('ringing', ringing);
-  $('findBtn').textContent = ringing ? T('멈추기', 'Stop') : T('폰 찾기', 'Find phone');
-  $('fstat').textContent = ringing ? T('폰을 찾는 중이에요', 'Ringing your phone') : T('눌러서 울려 보세요', 'Click to ring it');
-}
-$('findBtn').onclick = () => { ringing = !ringing; findRender(); };
 let call = 0, callT = 0, callTimer = 0, bud = false;
 function callRender() {
   $('cname').textContent = T('엄마', 'Mom'); $('cav').textContent = T('엄', 'M');
@@ -835,7 +811,7 @@ function renderMore() {
     ['sun', 'Mac에서 폰 화면 켜고 끄기', 'Turn the phone screen on and off from your Mac', '', ''],
     ['moon', '방해 금지', 'Do Not Disturb', 'Mac에서 폰의 방해 금지 모드를 켜고 꺼요.', 'Turn the phone’s Do Not Disturb on and off from your Mac.'],
     ['music', '음악 제어', 'Music controls', '폰에서 재생 중인 음악을 Mac에서 넘기고 멈춰요.', 'Skip and pause music playing on your phone from your Mac.'],
-    ['map', '폰에서 Mac 찾기', 'Find the Mac', '허용해 두면 폰에서 Mac을 울릴 수 있어요.', 'Once allowed, you can ring your Mac from your phone.'],
+    ['map', '폰과 Mac 서로 찾기', 'Find each other', 'Mac에서 폰을 울려요. 허용해 두면 폰에서 Mac도 울려요.', 'Ring the phone from your Mac. Once allowed, ring the Mac from your phone too.'],
     ['msg', '문자', 'Messages', 'SMS와 MMS를 Mac에서 읽고 보내요. 첨부파일과 듀얼 SIM도 돼요.', 'Read and send SMS and MMS on your Mac, with attachments and dual SIM.'],
     ['lang', '한국어와 영어', 'Korean and English', '앱 언어를 기기마다 골라요.', 'Choose the app language on each device.']
   ];
