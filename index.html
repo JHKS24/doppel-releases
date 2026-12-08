@@ -551,7 +551,7 @@ footer .brand img{width:22px;height:22px}
     <div class="dcard" id="dand"><h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.8 3.1A10.6 10.6 0 0012 8.2c-1.7 0-3.3.4-4.8 1L5.4 6.1a.4.4 0 00-.7.4l1.7 3A9.8 9.8 0 002 17.3h20a9.8 9.8 0 00-4.4-7.8zM7.5 14.6a.9.9 0 110-1.8.9.9 0 010 1.8zm9 0a.9.9 0 110-1.8.9.9 0 010 1.8z"/></svg>Android</h3><p data-en="Android 10 or later, with most testing on Galaxy">Android 10 이상, 갤럭시에서 가장 많이 테스트했어요</p><div class="meta" id="mAnd"></div><a class="btn pri" id="aAnd" href="https://github.com/JHKS24/doppel-releases/releases" data-en="Get the APK">APK 받기</a></div>
     <div class="qr"><img src="assets/qr.svg" alt="QR"><span data-en="Scan the QR code with your phone">폰으로 QR 코드 찍어 받기</span></div>
   </div>
-  <a class="allrel rv d3" href="https://github.com/JHKS24/doppel-releases/releases" data-en="All versions">모든 버전 보기</a>
+  <a class="allrel rv d3" id="relLink" href="releases.html" data-en="What's new in each version">버전별 변경점 보기</a>
 </section>
 
 <section class="sec" id="faq" style="padding-top:80px">
@@ -570,10 +570,10 @@ footer .brand img{width:22px;height:22px}
   </div>
 </section>
 
-<footer><div class="wrap"><span class="brand"><img src="assets/icon-256.png" alt="">Doppel</span><span id="fver"></span><span style="margin-left:auto">GPL-3.0-or-later</span></div></footer>
+<footer><div class="wrap"><span class="brand"><img src="assets/icon-256.png" alt="">Doppel</span><a id="fver" href="releases.html"></a><span style="margin-left:auto">GPL-3.0-or-later</span></div></footer>
 
 <script>
-let en = false;
+let en = new URLSearchParams(location.search).get('lang') === 'en';
 const T = (ko, e) => en ? e : ko;
 const $ = id => document.getElementById(id);
 const IC = {
@@ -674,6 +674,7 @@ function applyLang() {
   document.querySelectorAll('[data-en]').forEach(el => { if (!KO.has(el)) KO.set(el, el.innerHTML); el.innerHTML = en ? el.dataset.en : KO.get(el); });
   document.title = T('Doppel: Mac에서 쓰는 내 갤럭시', 'Doppel: your Galaxy on your Mac');
   $('clk').textContent = T('오전 9:41', '9:41 AM');
+  $('relLink').href = en ? 'releases.html?lang=en' : 'releases.html';
   renderChapters(); renderMore(); renderTrust(); renderSteps(); renderChannels(); renderFaq(); renderBug(); bankRender(); findRender(); callRender(); wakeRender(); if (s0) play();
 }
 $('lang').onclick = () => { en = !en; applyLang(); };
@@ -881,7 +882,7 @@ $('chTabs').onclick = e => { const b = e.target.closest('button'); if (b) { chan
 fetch('https://api.github.com/repos/JHKS24/doppel-releases/releases?per_page=30').then(r => r.ok ? r.json() : []).catch(() => []).then(j => {
   rels = j; renderChannels();
   const r = j.filter(x => !x.draft && !x.prerelease).reduce((a, b) => !a || newer(b, a) ? b : a, null);
-  if (r) $('fver').textContent = r.tag_name.replace(/^v/, '');
+  if (r) { $('fver').textContent = r.tag_name.replace(/^v/, ''); $('fver').href = 'releases.html#' + r.tag_name.replace(/^v?/, 'v'); }
   for (const [ext, id] of [['.dmg', 'heroDl'], ['.apk', 'heroAnd']]) { const f = r && r.assets.find(x => x.name.endsWith(ext)); if (f) $(id).href = f.browser_download_url; }
 });
 function renderFaq() {

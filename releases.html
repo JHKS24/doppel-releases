@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doppel 변경점</title>
+<link rel="icon" href="assets/icon-256.png">
+<style>
+:root{--bg:#ffffff;--bg1:#f5f6f8;--ink:#14161a;--ink2:#5b616b;--ink3:#8a909a;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);--ac:#2160E3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:60px;max-width:1200px;margin:0 auto;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}
+.nr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lang{height:32px;padding:0 12px;border-radius:16px;font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line)}
+.back{font-size:14px;color:var(--ink2)}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:64px 0 8px}
+.lead{font-size:17px;color:var(--ink2)}
+.filter{display:inline-flex;margin:32px 0 8px;padding:4px;border-radius:20px;background:var(--bg1)}
+.filter button{height:32px;padding:0 16px;border-radius:16px;font-size:14px;font-weight:700;color:var(--ink2)}
+.filter button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rel{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+.rel:target h2{color:var(--ac)}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rh h2{font-size:24px;letter-spacing:-.02em}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:13px;font-weight:700;background:rgba(33,96,227,.1);color:var(--ac)}
+.tag.pre{background:var(--bg1);color:var(--ink2)}
+.date{font-size:14px;color:var(--ink3)}
+.body{margin-top:16px;font-size:16px}
+.body h3{font-size:17px;margin:20px 0 8px}
+.body p{margin:8px 0}
+.body ul{margin:8px 0;padding-left:20px}
+.body li{margin:4px 0}
+.body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:var(--bg1);padding:1px 6px;border-radius:6px}
+.none{color:var(--ink3)}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.files a{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--line2);font-size:13px;font-weight:700}
+.files a:hover{background:var(--bg1)}
+.empty{padding:64px 0;color:var(--ink2)}
+footer{padding:48px 0 64px;font-size:13px;color:var(--ink3)}
+@media (max-width:600px){.nav{padding:0 20px}.back{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav">
+  <a class="brand" href="index.html" id="home"><img src="assets/icon-256.png" alt="">Doppel</a>
+  <div class="nr"><a class="back" href="index.html" id="back" data-en="Back to the site">사이트로 돌아가기</a><button class="lang" id="lang">EN</button></div>
+</div></nav>
+<main class="wrap">
+  <h1 data-en="What's new">변경점</h1>
+  <p class="lead" data-en="Every Mac and phone release with what changed. Stable versions have been used for a while; Latest gets new features first.">버전마다 바뀐 점을 적어 둡니다. 안정은 충분히 써 본 판, 최신은 새 기능을 먼저 받는 판이에요.</p>
+  <div class="filter" id="filter"></div>
+  <div id="list"><p class="empty" data-en="Loading">불러오는 중</p></div>
+</main>
+<footer><div class="wrap">GPL-3.0-or-later</div></footer>
+<script>
+const $ = id => document.getElementById(id);
+let en = new URLSearchParams(location.search).get('lang') === 'en';
+const T = (k, e) => en ? e : k;
+const ko = new Map();
+let rels = null, only = 0;
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+function md(src) {
+  let out = '', list = false;
+  for (const raw of src.replace(/\r/g, '').split('\n')) {
+    const line = raw.trim(), item = line.match(/^[-*] (.*)/);
+    if (list && !item) { out += '</ul>'; list = false; }
+    if (item) { if (!list) { out += '<ul>'; list = true; } out += `<li>${inline(item[1])}</li>`; }
+    else if (/^#{1,6} /.test(line)) out += `<h3>${inline(line.replace(/^#+ /, ''))}</h3>`;
+    else if (line) out += `<p>${inline(line)}</p>`;
+  }
+  return out + (list ? '</ul>' : '');
+}
+const ver = t => t.replace(/^v/, '').split('.').map(Number);
+const cmp = (a, b) => { const x = ver(a.tag_name), y = ver(b.tag_name); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0); return 0; };
+function render() {
+  $('filter').innerHTML = [T('전체', 'All'), T('안정만', 'Stable only')].map((t, i) => `<button class="${i === only ? 'on' : ''}" data-i="${i}">${t}</button>`).join('');
+  if (!rels) return;
+  const list = rels.filter(r => !r.draft && (!only || !r.prerelease)).sort(cmp);
+  $('list').innerHTML = list.length ? list.map(r => {
+    const v = r.tag_name.replace(/^v/, '');
+    const files = r.assets.filter(a => /\.(dmg|apk)$/.test(a.name)).map(a => `<a href="${esc(a.browser_download_url)}">${a.name.endsWith('.dmg') ? 'Mac' : 'Android'} (${(a.size / 1048576).toFixed(0)} MB)</a>`).join('');
+    return `<section class="rel" id="v${esc(v)}"><div class="rh"><h2>Doppel ${esc(v)}</h2><span class="tag ${r.prerelease ? 'pre' : ''}">${r.prerelease ? T('최신', 'Latest') : T('안정', 'Stable')}</span><span class="date">${new Date(r.published_at).toLocaleDateString(en ? 'en-US' : 'ko-KR')}</span></div>`
+      + `<div class="body">${r.body && r.body.trim() ? md(r.body) : `<p class="none">${T('적어 둔 변경점이 없어요.', 'No notes for this version.')}</p>`}</div>`
+      + (files ? `<div class="files">${files}</div>` : '') + '</section>';
+  }).join('') : `<p class="empty">${T('아직 올라온 판이 없어요.', 'No release yet.')}</p>`;
+  if (location.hash && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+}
+function applyLang() {
+  document.documentElement.lang = en ? 'en' : 'ko';
+  document.title = T('Doppel 변경점', "Doppel: What's new");
+  $('lang').textContent = en ? '한국어' : 'EN';
+  document.querySelectorAll('[data-en]').forEach(el => { if (!ko.has(el)) ko.set(el, el.innerHTML); el.innerHTML = en ? el.dataset.en : ko.get(el); });
+  $('home').href = $('back').href = en ? 'index.html?lang=en' : 'index.html';
+  render();
+}
+$('lang').onclick = () => { en = !en; applyLang(); };
+$('filter').onclick = e => { const b = e.target.closest('button'); if (b) { only = +b.dataset.i; render(); } };
+applyLang();
+fetch('https://api.github.com/repos/JHKS24/doppel-releases/releases?per_page=100').then(r => r.ok ? r.json() : []).catch(() => []).then(j => { rels = j; render(); });
+</script>
+</body>
+</html>
