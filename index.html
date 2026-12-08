@@ -64,6 +64,16 @@ nav.solid{background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(2
 
 .mp,.ph{font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif}
 .beta{display:inline-flex;align-items:center;height:24px;margin-left:8px;padding:0 8px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);font-size:13px;font-weight:600;color:var(--ink2);vertical-align:middle;letter-spacing:0}
+.nr2.pt2{transition:opacity .4s,transform .4s}.nr2.pt2.out{opacity:0;transform:translateX(24px)}
+.adm{display:flex;flex-direction:column;gap:4px;padding:8px 12px;border-radius:8px;background:#f4f4f4;font-size:12px;color:#68686d;opacity:0;transition:opacity .4s}.adm.in{opacity:1}.adm b{color:#14161a}
+.perm{margin-top:64px}
+.perm h3{text-align:center;font-size:24px;letter-spacing:-.02em}
+.pcards{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc{border-radius:24px;box-shadow:inset 0 0 0 1px var(--line2);padding:32px 24px}
+.pc h4{display:flex;align-items:center;gap:8px;font-size:20px;letter-spacing:-.02em}
+.pc h4 svg{width:20px;height:20px}
+.pc ol{margin-top:16px;padding-left:20px;display:grid;gap:12px;font-size:15px;color:var(--ink2)}
+.pc ol b{color:var(--ink);font-weight:600}
 /* hero device */
 .dev{position:relative;width:min(1040px,92vw);margin:48px auto 0;padding-bottom:40px}
 .mbk{position:relative;margin:0 6%;padding:1.6% 1.6% 2.4%;border-radius:20px 20px 0 0;background:#1d1d1f;box-shadow:0 0 0 1px #3a3a3e inset}
@@ -409,6 +419,7 @@ footer .brand img{width:22px;height:22px}
   .dev{margin-top:40px;padding-bottom:24px}.mbk{margin:0 2%;border-radius:12px 12px 0 0}.deck{height:10px}
   .subnav{top:56px;margin-top:40px}.subnav .wrap{justify-content:flex-start}
   .steps{grid-template-columns:1fr}
+  .pcards{grid-template-columns:1fr}
   .vis2{padding:24px 12px;min-height:0;gap:12px}.vis2 .ar{display:none}
   .mw2{flex:1 1 0;width:auto;min-width:0}.mw2 .s2{height:300px}
   .subnav .wrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
@@ -449,7 +460,7 @@ footer .brand img{width:22px;height:22px}
   <p class="sub fade" data-en="Use your phone screen, notifications, clipboard, photos and files on your Mac.">폰 화면, 알림, 클립보드, 사진과 파일을 Mac에서 다뤄요.</p>
   <div class="cta fade">
     <a class="btn pri" id="heroDl" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span data-en="Download for Mac">Mac용 다운로드</span></a>
-    <a class="btn ghost" href="#show"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span data-en="See how it works">작동 방식 보기</span></a>
+    <a class="btn ghost" id="heroAnd" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.8 3.1A10.6 10.6 0 0012 8.2c-1.7 0-3.3.4-4.8 1L5.4 6.1a.4.4 0 00-.7.4l1.7 3A9.8 9.8 0 002 17.3h20a9.8 9.8 0 00-4.4-7.8zM7.5 14.6a.9.9 0 110-1.8.9.9 0 010 1.8zm9 0a.9.9 0 110-1.8.9.9 0 010 1.8z"/></svg><span data-en="Get the Android app">Android 앱 받기</span></a>
   </div>
   <div class="req fade" data-en="macOS 14 or later, Android 10 or later">macOS 14 이상, Android 10 이상</div>
   <div class="dev fade" id="dev">
@@ -527,6 +538,21 @@ footer .brand img{width:22px;height:22px}
     <div class="ch2 rv"><h2 class="h2" data-en="How to use">이용 방법</h2></div>
     <div class="tabs rv" id="tabs"></div>
     <div class="steps" id="steps"></div>
+    <div class="perm rv">
+      <h3 data-en="Allow these once">처음 한 번 허용할 것</h3>
+      <div class="pcards">
+        <div class="pc"><h4><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5l1.7-3a.4.4 0 00-.7-.4l-1.8 3.1A10.6 10.6 0 0012 8.2c-1.7 0-3.3.4-4.8 1L5.4 6.1a.4.4 0 00-.7.4l1.7 3A9.8 9.8 0 002 17.3h20a9.8 9.8 0 00-4.4-7.8zM7.5 14.6a.9.9 0 110-1.8.9.9 0 010 1.8zm9 0a.9.9 0 110-1.8.9.9 0 010 1.8z"/></svg><span data-en="On the phone">폰에서</span></h4><ol>
+          <li data-en="Tap &lsquo;<b>Turn on all and request permissions</b>&rsquo; in the phone app. It asks for each permission in turn: notification access, messages, phone and photos.">폰 앱에서 ‘<b>모두 켜고 권한 요청</b>’을 눌러요. 알림 접근, 문자, 전화, 사진 권한을 하나씩 물어요.</li>
+          <li data-en="If a &lsquo;<b>Restricted setting</b>&rsquo; window appears, close it, open the app info, tap &lsquo;Allow restricted settings&rsquo; in the &#8942; menu at the top right and turn the switch on again. Android does this once for apps installed from an APK.">‘<b>제한된 설정</b>’ 창이 뜨면 닫고 앱 정보를 열어요. 오른쪽 위 ⋮ 메뉴에서 ‘제한된 설정 허용’을 누른 뒤 다시 켜요. APK로 설치한 앱이라 Android가 한 번 막아요.</li>
+          <li data-en="Choose the folders to share with the Mac. Contacts only show names, so you can skip them.">Mac에 보여 줄 폴더를 골라요. 연락처는 이름을 보여 줄 때만 써서 허용하지 않아도 돼요.</li>
+        </ol></div>
+        <div class="pc"><h4><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span>Mac</span></h4><ol>
+          <li data-en="When you first open it, allow <b>notifications</b> and <b>local network</b>. The local network is used to find the phone on the same Wi-Fi.">처음 열면 <b>알림</b>과 <b>로컬 네트워크</b>를 허용해요. 로컬 네트워크는 같은 Wi-Fi의 폰을 찾는 데 써요.</li>
+          <li data-en="To talk on the Mac, allow <b>Bluetooth</b> and the <b>microphone</b>.">Mac에서 통화하려면 <b>블루투스</b>와 <b>마이크</b>를 허용해요.</li>
+          <li data-en="Music controls ask once to control Music and Spotify.">음악 제어를 쓰면 Music과 Spotify 제어를 한 번 물어요.</li>
+        </ol></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -670,7 +696,7 @@ function applyLang() {
 }
 $('lang').onclick = () => { en = !en; applyLang(); };
 if (/Android/i.test(navigator.userAgent)) {
-  $('heroDl').innerHTML = `<span data-en="Get the Android app">Android 앱 받기</span>`;
+  $('heroAnd').className = 'btn pri'; $('heroDl').className = 'btn ghost'; $('heroDl').before($('heroAnd'));
   $('dand').classList.add('hi');
 } else $('dmac').classList.add('hi');
 
@@ -730,8 +756,8 @@ async function play() { const id = ++run; reset(); await SCENE0(id); }
 const CH = [
   ['phone', '01', '폰 화면', 'Phone screen', '앱 화면에서 폰 앱을 누르면 Mac 창으로 열려요. 트랙패드로 누르고 Mac 키보드로 입력해요.', 'Click a phone app in Apps and it opens in a Mac window. Click with the trackpad, type on the Mac keyboard.',
     [['Mac 입력 언어를 바꾸면 폰 키보드도 따라 바뀌어요', 'Switch the Mac input language and the phone keyboard follows'], ['화면 가리기를 켜면 폰 화면이 검게 가려지고 터치가 막혀요', 'When screen hiding is on, the phone screen goes black and touch input is blocked']]],
-  ['bell', '02', '알림', 'Notifications', '폰 알림을 Mac에서 보고 답장해요.', 'View and reply to phone notifications on your Mac.',
-    [['알림 받을 앱을 골라요', 'Pick which apps notify you'], ['민감한 알림 내용은 숨겨요', 'Hide sensitive notification content']]],
+  ['bell', '02', '알림', 'Notifications', '폰 알림을 Mac에서 보고 답장하고 정리해요. 포인트 적립처럼 매번 쌓이는 알림은 키워드 규칙을 정해 두면 Mac과 폰에서 자동으로 지워져요.', 'View, reply to and tidy phone notifications on your Mac. Set a keyword rule and notifications that pile up every time, like reward points, are removed on both the Mac and the phone.',
+    [['Mac에서 앱별로 지우면 폰에서도 지워져요', 'Clear an app’s notifications on the Mac and they go from the phone too'], ['앱마다 연동을 끄거나 내용을 숨겨요', 'Turn off syncing or hide content for each app'], ['진행 중인 알림과 전화 알림은 자동으로 지우지 않아요', 'Ongoing and call notifications are never removed automatically']]],
   ['clip', '03', '클립보드', 'Clipboard', '복사한 글과 이미지를 Mac과 폰 사이에 옮겨요. 인증번호 문자가 오면 복사 버튼이 떠서 Mac에 바로 붙여 넣어요.', 'Move copied text and images between your Mac and phone. When a verification code arrives, a copy button appears so you can paste it on your Mac.',
     [['Mac에서는 메뉴 막대의 ‘클립보드 보내기’, 폰에서는 Doppel 알림의 ‘보내기’와 ‘받기’를 써요', 'Use “Send clipboard” in the Mac menu bar, and “Send” and “Get” in the phone’s Doppel notification'], ['자동 공유를 켜면 글과 이미지가 옮겨져요', 'Enable automatic sharing to transfer text and images'], ['Mac에서 폰으로, 폰에서 Mac으로 보내기를 따로 켜요', 'Turn on sharing from Mac to phone and from phone to Mac separately'], ['고정 항목을 포함해 최근 50개를 기록해요', 'Keeps the last 50, pins included']]],
   ['photo', '04', '사진과 파일', 'Photos and files', '최근 사진을 보고 폰의 파일을 받아요. 받은 파일은 원본 그대로 다운로드 폴더의 Doppel에 저장돼요.', 'Browse recent photos and download files from your phone. Files are saved unchanged in Downloads/Doppel.',
@@ -744,7 +770,7 @@ const AR = `<svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/
 const VIS = [
   () => `<div class="mp"><div class="s"><div class="cv" id="v0c" style="opacity:0;transition:opacity .5s"><i></i>${T('Mac에서 쓰는 중', 'In use on the Mac')}</div></div></div>${AR}<div class="mw2"><div class="t"><i></i>Galaxy S25</div><div class="s2" id="v0m">${chat('')}</div></div>`,
   () => `<div class="mp"><div class="s"><div class="tm">9:41</div><div class="nb" id="v2b"><small>${T('채팅', 'Chat')}</small>${T('지수: 사진 잘 받았어!', 'Jisoo: Got the photos!')}</div></div></div>${AR}` +
-    mac('알림', 'Alerts', `<div class="nl" id="v2l"><div class="nr2"><span class="ai" style="background:#58606d">${svg('box')}</span><div class="tx"><b>${T('배달', 'Delivery')}</b><small>${T('5분 전', '5m')}</small><div>${T('주문하신 음식이 출발했어요', 'Your order is on the way')}</div></div></div></div>`, 'w'),
+    mac('알림', 'Alerts', `<div class="nl" id="v2l"><div class="nr2"><span class="ai" style="background:#58606d">${svg('box')}</span><div class="tx"><b>${T('배달', 'Delivery')}</b><small>${T('5분 전', '5m')}</small><div>${T('주문하신 음식이 출발했어요', 'Your order is on the way')}</div></div></div>${[['50', '10분 전', '10m'], ['30', '1시간 전', '1h']].map(([n, k, e]) => `<div class="nr2 pt2"><span class="ai" style="background:#b3541e">${svg('bell')}</span><div class="tx"><b>${T('멤버십', 'Membership')}</b><small>${T(k, e)}</small><div>${T(`포인트 ${n}P가 적립됐어요`, `${n} reward points added`)}</div></div></div>`).join('')}</div><div class="adm" id="v2a"></div>`, 'w'),
   () => `<div class="mp"><div class="s"><div class="tm">9:41</div><div class="nb" id="v1b"><small>${T('메시지', 'Messages')}</small>${T('[은행] 인증번호 849201', '[Bank] Code 849201')}</div></div></div>${AR}` +
     mac('문자', 'Messages', `<div class="bub" style="max-width:none">${T('[은행] 인증번호 849201을 입력해 주세요.', '[Bank] Enter code 849201.')}<br><span class="vc" id="v1c">${svg('clip', 'style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"')}849201 ${T('복사', 'Copy')}</span></div>
       <div><b>${T('본인 확인', 'Verify it is you')}</b></div><div class="otp" id="v1o">${'<span></span>'.repeat(6)}</div><div class="okm" id="v1k">✓ ${T('인증되었어요', 'Verified')}</div>`),
@@ -760,7 +786,9 @@ const RUN = [
     $('v2l').insertAdjacentHTML('afterbegin', `<div class="nr2 new"><span class="ai" style="background:#e0a32e">${svg('chat')}</span><div class="tx"><b>${T('지수', 'Jisoo')}</b><small>${T('방금', 'now')}</small><div>${T('사진 잘 받았어!', 'Got the photos!')}</div><div id="v2w"></div></div><span class="rb">${T('답장', 'Reply')}</span></div>`);
     await sl(900); $('v2w').innerHTML = `<div class="rf"><span id="v2t"></span><span class="caret"></span><span class="s">${T('보내기', 'Send')}</span></div>`;
     const m = T('고마워! 이따 봐', 'Thanks! See you later'); for (let i = 1; i <= m.length; i++) { $('v2t').textContent = m.slice(0, i); await sl(60); }
-    await sl(500); $('v2w').innerHTML = `<div style="margin-top:8px;color:#1f9d55;font-weight:700">✓ ${T('답장을 보냈어요', 'Reply sent')}</div>`; },
+    await sl(500); $('v2w').innerHTML = `<div style="margin-top:8px;color:#1f9d55;font-weight:700">✓ ${T('답장을 보냈어요', 'Reply sent')}</div>`;
+    await sl(900); document.querySelectorAll('#v2l .pt2').forEach(x => x.classList.add('out')); await sl(500); document.querySelectorAll('#v2l .pt2').forEach(x => x.remove());
+    $('v2a').innerHTML = `${T('키워드 ‘적립’ 규칙', 'Keyword rule “points”')}<b>${T('오늘 자동으로 지운 알림 2개', 'Removed today: 2')}</b>`; $('v2a').classList.add('in'); },
   async () => { await sl(500); $('v1b').classList.add('in'); await sl(900); $('v1c').classList.add('done'); $('v1c').textContent = '✓ ' + T('복사됨', 'Copied');
     await sl(500); $('v1o').classList.add('f'); for (const [n, d] of [...'849201'].entries()) { $('v1o').children[n].textContent = d; await sl(90); } await sl(300); $('v1k').style.opacity = 1; },
   async () => { await sl(500); $('v4f').style.opacity = .9; await sl(150); $('v4f').style.opacity = 0; await sl(500);
@@ -872,7 +900,11 @@ function renderChannels() {
   }
 }
 $('chTabs').onclick = e => { const b = e.target.closest('button'); if (b) { chan = +b.dataset.c; renderChannels(); } };
-fetch('https://api.github.com/repos/JHKS24/doppel-releases/releases?per_page=30').then(r => r.ok ? r.json() : []).catch(() => []).then(j => { rels = j; renderChannels(); });
+fetch('https://api.github.com/repos/JHKS24/doppel-releases/releases?per_page=30').then(r => r.ok ? r.json() : []).catch(() => []).then(j => {
+  rels = j; renderChannels();
+  const r = j.filter(x => !x.draft && !x.prerelease).reduce((a, b) => !a || newer(b, a) ? b : a, null);
+  for (const [ext, id] of [['.dmg', 'heroDl'], ['.apk', 'heroAnd']]) { const f = r && r.assets.find(x => x.name.endsWith(ext)); if (f) $(id).href = f.browser_download_url; }
+});
 function renderFaq() {
   const Q = [
     ['디버깅을 끄면 무엇이 멈추나요?', 'Which features stop working while debugging is off?', '폰 화면과 화면 가리기, 폰에서 복사한 내용의 자동 감지가 멈춰요. 알림, 문자, 파일, 클립보드 보내기는 계속 쓸 수 있어요.', 'The phone screen, screen hiding and automatic detection of copying on the phone stop working. Notifications, messages, files and clipboard sending keep working.'],
