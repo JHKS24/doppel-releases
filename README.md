@@ -18,8 +18,10 @@ Doppel 사이트(`https://jhks24.github.io/doppel-releases/`)와 설치 파일�
 3. 최신 채널로 내기:
 
    ```bash
-   gh release create v0.5.38 Doppel-0.5.38.dmg Doppel-0.5.38.apk --repo JHKS24/doppel-releases --prerelease --title "Doppel 0.5.38" --notes "바뀐 것"
+   gh release create v0.5.38 Doppel-0.5.38.dmg Doppel-0.5.38.apk --repo JHKS24/doppel-releases --prerelease --title "Doppel 0.5.38" --notes-file notes-0.5.38.md
    ```
+
+   `notes-0.5.38.md`가 변경점입니다. `## 새 기능`, `## 고친 점` 제목과 `- ` 목록으로 씁니다. 사이트의 변경점 페이지(`releases.html#v0.5.38`)와 Mac 앱의 업데이트 안내 창이 이 글을 그대로 보여 줍니다. 고치려면 `gh release edit v0.5.38 --repo JHKS24/doppel-releases --notes-file notes-0.5.38.md`.
 
 4. 써 보고 괜찮으면 안정 채널로 올리기:
 
