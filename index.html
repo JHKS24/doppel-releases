@@ -297,6 +297,15 @@ nav.solid{background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(2
 .dnb .h img{width:15px;height:15px}
 .dnb b{display:block;margin-top:6px;font-size:16px}
 .dnb .s{font-size:12px;color:var(--ink2)}
+.dopp{display:flex;align-items:center;gap:20px}
+.dopp>.dnb,.dopp>.todo{flex:1;min-width:0}
+.dopp .msg{margin-top:4px;font-size:14px;line-height:1.5;color:var(--ink)}
+.dopp .ar{flex:none;width:20px;height:20px;stroke:var(--ink3);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.todo{display:grid;gap:8px}
+.todo div{display:flex;align-items:center;gap:12px;border-radius:16px;background:#fff;border:1px solid var(--line);padding:12px 16px}
+.todo i{flex:none;width:20px;height:20px;border-radius:10px;box-shadow:inset 0 0 0 2px var(--ac)}
+.todo b{display:block;font-size:15px;color:var(--ink)}
+.todo span{font-size:13px;color:var(--ink2)}
 .dchips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .dchip{height:56px;border-radius:8px;padding:8px 12px;background:rgba(33,96,227,.14);color:#14161a;text-align:left;font-size:13px;font-weight:700;transition:background .25s,transform .15s}
 .dchip:active{transform:scale(.97)}
@@ -402,6 +411,7 @@ footer .brand img{width:22px;height:22px}
   .bento{grid-template-columns:1fr}
   .bx.w6,.bx.w4,.bx.w2,.bx.w3{grid-column:auto}
   .bx{padding:28px;min-height:0}
+  .dopp{flex-direction:column;align-items:stretch;gap:12px}.dopp .ar{align-self:center;transform:rotate(90deg)}
   .more{grid-template-columns:1fr 1fr}
   .trust,.steps{grid-template-columns:1fr}
   .dl{grid-template-columns:1fr}
@@ -475,6 +485,15 @@ footer .brand img{width:22px;height:22px}
         <p data-en="The Mac menu bar shows connection status, battery level and counts for notifications, messages and missed calls.">Mac 메뉴 막대에서 연결 상태와 배터리, 알림 수, 문자 수, 부재중 전화 수를 봐요.</p>
         <div class="vis"><div class="wake"><div class="dc"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#3a3f48;fill:none;stroke-width:1.8"><rect x="7" y="2" width="10" height="20" rx="2"/></svg><div><b>Galaxy S25</b><div class="st" id="wst"></div><div class="bt" id="wbt"></div></div></div>
           <div class="wk"><span id="wk1"></span><span id="wk2"></span><span id="wk3"></span></div></div></div>
+      </div>
+      <div class="bx w6 rv" id="dopp" style="min-height:0">
+        <h3><span data-en="Dopp turns notifications into reminders">Dopp가 알림을 읽고 할 일을 챙겨요</span><span class="beta" data-en="Beta in the works">베타 제작 중</span></h3>
+        <p data-en="The assistant Dopp finds appointments and deadlines in your phone's notifications and adds them to Reminders on your Mac. It skips ads, and reading happens only on your Mac. We are building it now and will release it as a beta first. It is not in the current version.">도우미 Dopp가 폰 알림에서 약속과 마감을 찾아 Mac의 미리 알림에 넣어요. 광고는 넘기고, 읽는 일은 내 Mac 안에서만 해요. 지금 만들고 있고 베타로 먼저 공개할 예정이에요. 현재 버전에는 아직 없어요.</p>
+        <div class="vis"><div class="dopp">
+          <div class="dnb"><div class="h"><span data-en="Messages">메시지</span></div><b data-en="Team lead">팀장님</b><div class="msg" data-en="Please send the proposal by next Tuesday, and let's meet in the meeting room on Wednesday at 4 PM.">제안서는 다음 주 화요일까지 보내 주시고, 수요일 오후 4시에 회의실에서 봐요.</div></div>
+          <svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <div class="todo"><div><i></i><p style="margin:0"><b data-en="Send the proposal">제안서 제출</b><span data-en="Tuesday, December 22">12월 22일 (화)</span></p></div><div><i></i><p style="margin:0"><b data-en="Meet the team lead">팀장님 약속</b><span data-en="Wednesday, December 23, 4:00 PM">12월 23일 (수) 오후 4:00</span></p></div></div>
+        </div></div>
       </div>
     </div>
   </div>
