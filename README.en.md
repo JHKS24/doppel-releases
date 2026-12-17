@@ -37,7 +37,7 @@ The Mac and phone connect directly over USB or the same Wi-Fi. No account, serve
 
 Download both files from **Assets** at the bottom of the [latest release](https://github.com/JHKS24/doppel-releases/releases/latest).
 
-1. **Mac**: open `Doppel-<version>.dmg`, move Doppel to Applications and open it. On first launch, allow **notifications** and **local network** access. The local network is used to find the phone on the same Wi-Fi.
+1. **Mac**: open `Doppel-<version>.dmg`, move Doppel to Applications and open it. If a warning appears and it does not open, close the warning and click **Open Anyway** near the bottom of System Settings → **Privacy & Security**. macOS blocks it once because Apple has not checked the app. When it opens, allow **notifications** and **local network** access. The local network is used to find the phone on the same Wi-Fi.
 2. **Phone**: open the [download section of the website](https://jhks24.github.io/doppel-releases/#download) in the phone's browser, or scan the site's QR code with the phone, then download and install `Doppel-<version>.apk`.
 3. In the Doppel app on the phone, tap **Turn on all and request permissions**. It asks for notification access, messages, phone and photos in turn.
 4. If a "Restricted setting" window appears, close it and open the app info. Tap **Allow restricted settings** in the ⋮ menu at the top right and turn the switch on again. Android does this once for apps installed from an APK.
