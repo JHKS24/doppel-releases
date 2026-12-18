@@ -19,6 +19,7 @@ Install both apps once and connect them, and you can do this on your Mac without
 
 - Open phone apps in a Mac window and use them with the trackpad and keyboard.
 - Read and reply to phone notifications and messages. Paste a verification code with one copy button.
+- The assistant Dopp finds appointments and deadlines in phone notifications, adds them to Reminders, and gathers the notifications that are looking for you at the top (beta).
 - Copy text and images on the Mac and paste them on the phone, and the other way round.
 - Get photos and files from the phone.
 - Answer and place calls on the Mac (beta).
@@ -68,6 +69,7 @@ Once connected, Doppel reconnects by itself when the Mac wakes from sleep. The D
 | Use a phone app on the Mac | Click a phone app in the Mac app's Apps view and it opens in a Mac window. Switch the Mac input language and the phone keyboard follows |
 | Hide the phone screen | Turn on screen hiding in the phone window: the phone goes black and touch is blocked. Drag the circle on the phone all the way right or press the power button to stop |
 | Tidy notifications | Clear an app's notifications on the Mac and they go from the phone too. Set a keyword rule and notifications that pile up, like reward points, are removed on both |
+| Have notifications looked after (beta) | Turn on **Look after notifications for me** in Doppel Settings > Dopp on the Mac. Appointments and deadlines go to Reminders, and the phone alerts you an hour before (at 9 in the morning when there is only a date). What it reads is sorted by kind under **Dopp Notifications** in the View menu. Write your names and important people in **What Dopp should know** and the notifications looking for you show at the top in color. Needs macOS 26 or later and Apple Intelligence |
 | Move the clipboard | On the Mac use **Send clipboard** in the menu bar; on the phone use **Send** and **Get** in the Doppel notification. Turn on automatic sharing to move every copy |
 | Paste a verification code | When a code message arrives, a copy button appears on the Mac |
 | Get photos and files | Pick phone photos and files in the Mac app. They are saved unchanged in Downloads/Doppel and resume after a dropped connection |
@@ -90,6 +92,7 @@ See what changed in each version in the [release notes](https://jhks24.github.io
 
 - The Mac and phone connect directly over USB or the same Wi-Fi. Your content does not pass through another server.
 - Connecting across different networks needs extra setup. End-to-end encryption keeps the relay server from reading the contents.
+- Looking after notifications reads them only with Apple Intelligence on your Mac. Notification text is not sent to another server.
 - Diagnostic logs never record phone numbers, message text or keys.
 
 ## FAQ
